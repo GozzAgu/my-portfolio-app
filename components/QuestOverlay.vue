@@ -16,20 +16,19 @@
           v-for="toast in quest.toasts.value"
           :key="toast.id"
           type="button"
-          class="pointer-events-auto flex items-center gap-3 rounded-2xl border px-4 py-3 text-left shadow-xl backdrop-blur-xl"
-          :class="dark ? 'border-white/10 bg-[#13161d]/95 text-white' : 'border-black/5 bg-white/95 text-[#111318]'"
+          class="pointer-events-auto flex items-center gap-3 rounded-2xl border px-4 py-3 text-left shadow-xl backdrop-blur-xl border-black/5 bg-white/95 text-[#111318] dark:border-white/10 dark:bg-[#13161d]/95 dark:text-white"
           @click="quest.dismissToast(toast.id)"
         >
           <span
             class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl"
             :class="toast.kind === 'level'
               ? 'bg-amber-400/20 text-amber-500'
-              : (dark ? 'bg-teal-400/15 text-teal-300' : 'bg-teal-700/10 text-teal-800')"
+              : 'bg-teal-700/10 text-teal-800 dark:bg-teal-400/15 dark:text-teal-300'"
           >
             <Icon :icon="toast.icon" class="h-5 w-5" />
           </span>
           <span class="min-w-0 flex-1">
-            <span class="block text-[10px] font-semibold uppercase tracking-[0.2em]" :class="dark ? 'text-white/40' : 'text-[#9ca3af]'">
+            <span class="block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#9ca3af] dark:text-white/40">
               {{ toast.kind === "level" ? "Level up!" : "Achievement unlocked" }}
             </span>
             <span class="block truncate text-sm font-semibold leading-snug">{{ toast.title }}</span>
@@ -64,10 +63,6 @@
 import { ref, watch } from "vue";
 import { Icon } from "@iconify/vue";
 import { useQuest } from "~/composables/useQuest";
-
-defineProps({
-  dark: { type: Boolean, default: false },
-});
 
 const quest = useQuest();
 const confetti = ref([]);

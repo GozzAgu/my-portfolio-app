@@ -1,14 +1,14 @@
 <template>
   <div class="select-none">
-    <div class="mb-4 flex items-center justify-between text-sm" :class="dark ? 'text-white/60' : 'text-[#6b7280]'">
+    <div class="mb-4 flex items-center justify-between text-sm text-[#6b7280] dark:text-white/60">
       <p>
-        Moves <span class="font-semibold tabular-nums" :class="dark ? 'text-white' : 'text-[#111318]'">{{ moves }}</span>
+        Moves <span class="font-semibold tabular-nums text-[#111318] dark:text-white">{{ moves }}</span>
       </p>
       <p>
-        Time <span class="font-semibold tabular-nums" :class="dark ? 'text-white' : 'text-[#111318]'">{{ formattedTime }}</span>
+        Time <span class="font-semibold tabular-nums text-[#111318] dark:text-white">{{ formattedTime }}</span>
       </p>
       <p>
-        Best <span class="font-semibold tabular-nums" :class="dark ? 'text-white' : 'text-[#111318]'">{{ best ?? "—" }}</span>
+        Best <span class="font-semibold tabular-nums text-[#111318] dark:text-white">{{ best ?? "—" }}</span>
       </p>
     </div>
 
@@ -25,17 +25,15 @@
       >
         <span class="memory-inner">
           <span
-            class="memory-face memory-back"
-            :class="dark ? 'border-white/10 bg-white/[0.04] text-teal-300/60' : 'border-black/5 bg-[#f5f6f8] text-teal-800/50'"
+            class="memory-face memory-back border-black/5 bg-[#f5f6f8] text-teal-800/50 dark:border-white/10 dark:bg-white/[0.04] dark:text-teal-300/60"
           >
             <Icon icon="ph:code-bold" class="h-6 w-6" />
           </span>
           <span
-            class="memory-face memory-front"
-            :class="dark ? 'border-teal-400/30 bg-[#0b0d12]' : 'border-teal-700/20 bg-white'"
+            class="memory-face memory-front border-teal-700/20 bg-white dark:border-teal-400/30 dark:bg-[#0b0d12]"
           >
             <Icon :icon="card.icon" class="h-9 w-9 sm:h-10 sm:w-10" />
-            <span class="mt-1 text-[10px] font-semibold" :class="dark ? 'text-white/50' : 'text-[#6b7280]'">{{ card.name }}</span>
+            <span class="mt-1 text-[10px] font-semibold text-[#6b7280] dark:text-white/50">{{ card.name }}</span>
           </span>
         </span>
       </button>
@@ -50,12 +48,11 @@
       <div v-if="complete" class="mt-5 flex flex-col items-center gap-3 text-center">
         <p class="font-display text-lg font-bold">
           {{ newBest ? "New record!" : "Stack complete!" }}
-          <span class="font-normal" :class="dark ? 'text-white/55' : 'text-[#6b7280]'">{{ moves }} moves in {{ formattedTime }}.</span>
+          <span class="font-normal text-[#6b7280] dark:text-white/55">{{ moves }} moves in {{ formattedTime }}.</span>
         </p>
         <button
           type="button"
-          class="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-colors"
-          :class="dark ? 'bg-white text-[#0b0d12] hover:bg-white/90' : 'bg-[#111318] text-white hover:bg-[#111318]/90'"
+          class="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-colors bg-[#111318] text-white hover:bg-[#111318]/90 dark:bg-white dark:text-[#0b0d12] dark:hover:bg-white/90"
           @click="shuffle"
         >
           <Icon icon="ph:shuffle-bold" class="h-4 w-4" />
@@ -70,10 +67,6 @@
 import { ref, computed, onMounted, onBeforeUnmount } from "vue";
 import { Icon } from "@iconify/vue";
 import { useQuest } from "~/composables/useQuest";
-
-defineProps({
-  dark: { type: Boolean, default: false },
-});
 
 const STACK = [
   { name: "Vue", icon: "logos:vue" },

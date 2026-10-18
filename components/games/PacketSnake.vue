@@ -1,11 +1,11 @@
 <template>
   <div class="select-none">
     <div class="mb-3 flex items-center justify-between text-sm">
-      <p :class="dark ? 'text-white/60' : 'text-[#6b7280]'">
-        Packets <span class="score-value font-semibold tabular-nums" :class="[dark ? 'text-white' : 'text-[#111318]', { 'is-bumped': bumped }]">{{ score }}</span>
+      <p class="text-[#6b7280] dark:text-white/60">
+        Packets <span class="score-value font-semibold tabular-nums text-[#111318] dark:text-white" :class="{ 'is-bumped': bumped }">{{ score }}</span>
       </p>
-      <p :class="dark ? 'text-white/60' : 'text-[#6b7280]'">
-        Best <span class="font-semibold tabular-nums" :class="dark ? 'text-white' : 'text-[#111318]'">{{ best }}</span>
+      <p class="text-[#6b7280] dark:text-white/60">
+        Best <span class="font-semibold tabular-nums text-[#111318] dark:text-white">{{ best }}</span>
       </p>
     </div>
 
@@ -25,13 +25,12 @@
       >
         <div
           v-if="status !== 'playing'"
-          class="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center backdrop-blur-[2px]"
-          :class="dark ? 'bg-[#0b0d12]/70' : 'bg-white/70'"
+          class="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center backdrop-blur-[2px] bg-white/70 dark:bg-[#0b0d12]/70"
         >
           <template v-if="status === 'ready'">
             <Icon icon="ph:graph-fill" class="h-10 w-10 text-teal-500" />
             <p class="font-display text-xl font-bold">Route the packets</p>
-            <p class="max-w-xs text-sm" :class="dark ? 'text-white/55' : 'text-[#6b7280]'">
+            <p class="max-w-xs text-sm text-[#6b7280] dark:text-white/55">
               Eat packets to grow. Purple priority packets are worth 3. Don't crash into the walls or yourself.
             </p>
           </template>
@@ -42,31 +41,30 @@
           <template v-else>
             <Icon :icon="newBest ? 'ph:trophy-fill' : 'ph:warning-octagon-fill'" class="h-10 w-10" :class="newBest ? 'text-amber-500' : 'text-rose-500'" />
             <p class="font-display text-xl font-bold">{{ newBest ? "New high score!" : "Server crashed" }}</p>
-            <p class="text-sm" :class="dark ? 'text-white/55' : 'text-[#6b7280]'">You routed {{ score }} {{ score === 1 ? "packet" : "packets" }}.</p>
+            <p class="text-sm text-[#6b7280] dark:text-white/55">You routed {{ score }} {{ score === 1 ? "packet" : "packets" }}.</p>
           </template>
           <button
             type="button"
-            class="mt-1 inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-colors"
-            :class="dark ? 'bg-white text-[#0b0d12] hover:bg-white/90' : 'bg-[#111318] text-white hover:bg-[#111318]/90'"
+            class="mt-1 inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-colors bg-[#111318] text-white hover:bg-[#111318]/90 dark:bg-white dark:text-[#0b0d12] dark:hover:bg-white/90"
             @click="status === 'paused' ? resume() : start()"
           >
             <Icon :icon="status === 'paused' ? 'ph:play-fill' : 'ph:arrow-clockwise-bold'" class="h-4 w-4" />
             {{ status === "ready" ? "Start" : status === "paused" ? "Resume" : "Play again" }}
           </button>
-          <p class="hidden text-xs sm:block" :class="dark ? 'text-white/35' : 'text-[#9ca3af]'">Arrows or WASD to steer · Space to pause</p>
+          <p class="hidden text-xs sm:block text-[#9ca3af] dark:text-white/35">Arrows or WASD to steer · Space to pause</p>
         </div>
       </Transition>
     </div>
 
     <div class="mt-4 grid grid-cols-3 gap-2 sm:hidden" aria-label="Direction controls">
       <span />
-      <button type="button" class="dpad" :class="dpadClass" aria-label="Up" @pointerdown.prevent="steer(0, -1)"><Icon icon="ph:caret-up-bold" class="h-5 w-5" /></button>
+      <button type="button" class="dpad" aria-label="Up" @pointerdown.prevent="steer(0, -1)"><Icon icon="ph:caret-up-bold" class="h-5 w-5" /></button>
       <span />
-      <button type="button" class="dpad" :class="dpadClass" aria-label="Left" @pointerdown.prevent="steer(-1, 0)"><Icon icon="ph:caret-left-bold" class="h-5 w-5" /></button>
-      <button type="button" class="dpad" :class="dpadClass" aria-label="Pause" @pointerdown.prevent="togglePause"><Icon icon="ph:pause-bold" class="h-5 w-5" /></button>
-      <button type="button" class="dpad" :class="dpadClass" aria-label="Right" @pointerdown.prevent="steer(1, 0)"><Icon icon="ph:caret-right-bold" class="h-5 w-5" /></button>
+      <button type="button" class="dpad" aria-label="Left" @pointerdown.prevent="steer(-1, 0)"><Icon icon="ph:caret-left-bold" class="h-5 w-5" /></button>
+      <button type="button" class="dpad" aria-label="Pause" @pointerdown.prevent="togglePause"><Icon icon="ph:pause-bold" class="h-5 w-5" /></button>
+      <button type="button" class="dpad" aria-label="Right" @pointerdown.prevent="steer(1, 0)"><Icon icon="ph:caret-right-bold" class="h-5 w-5" /></button>
       <span />
-      <button type="button" class="dpad" :class="dpadClass" aria-label="Down" @pointerdown.prevent="steer(0, 1)"><Icon icon="ph:caret-down-bold" class="h-5 w-5" /></button>
+      <button type="button" class="dpad" aria-label="Down" @pointerdown.prevent="steer(0, 1)"><Icon icon="ph:caret-down-bold" class="h-5 w-5" /></button>
       <span />
     </div>
   </div>
@@ -95,10 +93,6 @@ const newBest = ref(false);
 const bumped = ref(false);
 const shaking = ref(false);
 const best = computed(() => quest.bestScores.value.snake ?? 0);
-const dpadClass = computed(() =>
-  props.dark ? "border-white/10 bg-white/5 text-white active:bg-white/15" : "border-black/10 bg-black/[0.03] text-[#111318] active:bg-black/10",
-);
-
 let ctx = null;
 let size = 0;
 let snake = [];
@@ -376,9 +370,25 @@ onBeforeUnmount(() => {
   height: 3rem;
   align-items: center;
   justify-content: center;
-  border-width: 1px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
   border-radius: 0.9rem;
+  background: rgba(0, 0, 0, 0.03);
+  color: #111318;
   -webkit-tap-highlight-color: transparent;
+}
+
+.dpad:active {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+:global(.dark) .dpad {
+  border-color: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+}
+
+:global(.dark) .dpad:active {
+  background: rgba(255, 255, 255, 0.15);
 }
 
 .score-value.is-bumped {

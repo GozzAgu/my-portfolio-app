@@ -18,21 +18,19 @@
         aria-modal="true"
         :aria-label="title"
         tabindex="-1"
-        class="arcade-panel my-auto w-full max-w-lg rounded-[1.75rem] border p-5 shadow-2xl outline-none sm:p-7"
-        :class="dark ? 'border-white/10 bg-[#13161d] text-white' : 'border-black/5 bg-white text-[#111318]'"
+        class="arcade-panel my-auto w-full max-w-lg rounded-[1.75rem] border p-5 shadow-2xl outline-none sm:p-7 border-black/5 bg-white text-[#111318] dark:border-white/10 dark:bg-[#13161d] dark:text-white"
       >
         <div class="mb-5 flex items-start justify-between gap-4">
           <div>
-            <p class="text-[11px] font-semibold uppercase tracking-[0.22em]" :class="dark ? 'text-teal-300/80' : 'text-teal-800'">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-teal-800 dark:text-teal-300/80">
               Arcade
             </p>
             <h2 class="mt-1 font-display text-2xl font-bold tracking-tight">{{ title }}</h2>
-            <p v-if="subtitle" class="mt-1 text-sm" :class="dark ? 'text-white/50' : 'text-[#6b7280]'">{{ subtitle }}</p>
+            <p v-if="subtitle" class="mt-1 text-sm text-[#6b7280] dark:text-white/50">{{ subtitle }}</p>
           </div>
           <button
             type="button"
-            class="rounded-xl p-2 transition-colors"
-            :class="dark ? 'text-white/60 hover:bg-white/10' : 'text-[#111318]/60 hover:bg-black/5'"
+            class="rounded-xl p-2 transition-colors text-[#111318]/60 hover:bg-black/5 dark:text-white/60 dark:hover:bg-white/10"
             aria-label="Close game"
             @click="close"
           >
@@ -53,7 +51,6 @@ const props = defineProps({
   modelValue: { type: Boolean, default: false },
   title: { type: String, required: true },
   subtitle: { type: String, default: "" },
-  dark: { type: Boolean, default: false },
 });
 
 const emit = defineEmits(["update:modelValue"]);

@@ -6,8 +6,8 @@
       :ref="(el) => bindBug(bug.id, el)"
       type="button"
       tabindex="-1"
-      class="bug absolute left-0 top-0 p-2"
-      :class="[bug.squashed ? 'is-squashed pointer-events-none' : 'pointer-events-auto', dark ? 'text-teal-300' : 'text-teal-800']"
+      class="bug absolute left-0 top-0 p-2 text-teal-800 dark:text-teal-300"
+      :class="bug.squashed ? 'is-squashed pointer-events-none' : 'pointer-events-auto'"
       @pointerdown.prevent="squash(bug.id)"
     >
       <Icon icon="ph:bug-beetle-fill" class="bug-icon h-7 w-7" />
@@ -16,15 +16,13 @@
     <span
       v-for="p in particles"
       :key="p.id"
-      class="bug-particle"
-      :class="dark ? 'bg-teal-300' : 'bg-teal-700'"
+      class="bug-particle bg-teal-700 dark:bg-teal-300"
       :style="{ left: `${p.x}px`, top: `${p.y}px`, '--dx': `${p.dx}px`, '--dy': `${p.dy}px` }"
     />
     <span
       v-for="f in floaters"
       :key="f.id"
-      class="bug-floater font-display text-sm font-bold"
-      :class="dark ? 'text-teal-200' : 'text-teal-800'"
+      class="bug-floater font-display text-sm font-bold text-teal-800 dark:text-teal-200"
       :style="{ left: `${f.x}px`, top: `${f.y}px` }"
     >
       {{ f.text }}
@@ -35,10 +33,6 @@
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount } from "vue";
 import { Icon } from "@iconify/vue";
-
-defineProps({
-  dark: { type: Boolean, default: false },
-});
 
 const emit = defineEmits(["squash", "cleared", "spawn"]);
 

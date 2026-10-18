@@ -2,22 +2,20 @@
   <div ref="root" class="relative">
     <button
       type="button"
-      class="group flex items-center gap-2.5 rounded-xl border px-2.5 py-1.5 text-xs font-semibold transition-colors duration-300"
-      :class="dark ? 'border-white/10 text-white/80 hover:bg-white/5' : 'border-black/10 text-[#111318]/80 hover:bg-black/[0.03]'"
+      class="group flex items-center gap-2.5 rounded-xl border px-2.5 py-1.5 text-xs font-semibold transition-colors duration-300 border-black/10 text-[#111318]/80 hover:bg-black/[0.03] dark:border-white/10 dark:text-white/80 dark:hover:bg-white/5"
       :aria-expanded="open"
       aria-haspopup="dialog"
       :aria-label="`Level ${quest.levelNumber.value}, ${quest.xp.value} XP. View achievements`"
       @click="open = !open"
     >
       <span
-        class="flex h-6 w-6 items-center justify-center rounded-lg text-[11px] font-bold tabular-nums"
-        :class="dark ? 'bg-teal-400/15 text-teal-300' : 'bg-teal-700/10 text-teal-800'"
+        class="flex h-6 w-6 items-center justify-center rounded-lg text-[11px] font-bold tabular-nums bg-teal-700/10 text-teal-800 dark:bg-teal-400/15 dark:text-teal-300"
       >
         {{ quest.levelNumber.value }}
       </span>
       <span class="hidden flex-col items-start gap-1 sm:flex">
         <span class="leading-none">{{ quest.level.value.title }}</span>
-        <span class="h-1 w-16 overflow-hidden rounded-full" :class="dark ? 'bg-white/10' : 'bg-black/10'">
+        <span class="h-1 w-16 overflow-hidden rounded-full bg-black/10 dark:bg-white/10">
           <span
             class="block h-full rounded-full bg-teal-500 transition-[width] duration-700 ease-out"
             :style="{ width: `${Math.round(quest.progress.value * 100)}%` }"
@@ -39,28 +37,27 @@
         v-if="open"
         role="dialog"
         aria-label="Achievements"
-        class="fixed inset-x-4 top-[4.75rem] z-[55] rounded-2xl border p-5 shadow-2xl sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-3 sm:w-[22rem]"
-        :class="dark ? 'border-white/10 bg-[#13161d] text-white' : 'border-black/5 bg-white text-[#111318]'"
+        class="fixed inset-x-4 top-[4.75rem] z-[55] rounded-2xl border p-5 shadow-2xl sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-3 sm:w-[22rem] border-black/5 bg-white text-[#111318] dark:border-white/10 dark:bg-[#13161d] dark:text-white"
       >
         <div class="flex items-start justify-between gap-4">
           <div>
-            <p class="text-[11px] font-semibold uppercase tracking-[0.2em]" :class="dark ? 'text-teal-300/80' : 'text-teal-800'">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-teal-800 dark:text-teal-300/80">
               Level {{ quest.levelNumber.value }}
             </p>
             <p class="mt-1 font-display text-xl font-semibold">{{ quest.level.value.title }}</p>
           </div>
-          <p class="text-sm tabular-nums" :class="dark ? 'text-white/50' : 'text-[#6b7280]'">
+          <p class="text-sm tabular-nums text-[#6b7280] dark:text-white/50">
             {{ quest.xp.value }} / {{ quest.maxXp }} XP
           </p>
         </div>
 
-        <div class="mt-4 h-1.5 overflow-hidden rounded-full" :class="dark ? 'bg-white/10' : 'bg-black/5'">
+        <div class="mt-4 h-1.5 overflow-hidden rounded-full bg-black/5 dark:bg-white/10">
           <div
             class="h-full rounded-full bg-teal-500 transition-[width] duration-700 ease-out"
             :style="{ width: `${Math.round((quest.xp.value / quest.maxXp) * 100)}%` }"
           />
         </div>
-        <p class="mt-2 text-xs" :class="dark ? 'text-white/40' : 'text-[#6b7280]'">
+        <p class="mt-2 text-xs text-[#6b7280] dark:text-white/40">
           {{ quest.nextLevel.value ? `${quest.nextLevel.value.xp - quest.xp.value} XP to ${quest.nextLevel.value.title}` : "Max level reached. Legend." }}
         </p>
 
@@ -73,25 +70,25 @@
             <span
               class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
               :class="quest.has(a.id)
-                ? (dark ? 'bg-teal-400/15 text-teal-300' : 'bg-teal-700/10 text-teal-800')
-                : (dark ? 'bg-white/5 text-white/25' : 'bg-black/[0.04] text-black/25')"
+                ? 'bg-teal-700/10 text-teal-800 dark:bg-teal-400/15 dark:text-teal-300'
+                : 'bg-black/[0.04] text-black/25 dark:bg-white/5 dark:text-white/25'"
             >
               <Icon :icon="quest.has(a.id) || !a.secret ? a.icon : 'ph:lock-simple-fill'" class="h-4 w-4" />
             </span>
             <span class="min-w-0 flex-1">
-              <span class="block text-sm font-medium leading-snug" :class="quest.has(a.id) ? '' : (dark ? 'text-white/45' : 'text-[#6b7280]')">
+              <span class="block text-sm font-medium leading-snug" :class="quest.has(a.id) ? '' : 'text-[#6b7280] dark:text-white/45'">
                 {{ a.secret && !quest.has(a.id) ? "Secret achievement" : a.title }}
               </span>
-              <span class="block text-xs leading-snug" :class="dark ? 'text-white/40' : 'text-[#9ca3af]'">
+              <span class="block text-xs leading-snug text-[#9ca3af] dark:text-white/40">
                 {{ a.secret && !quest.has(a.id) ? "Keep exploring…" : a.description }}
               </span>
             </span>
-            <span class="text-xs tabular-nums" :class="dark ? 'text-white/40' : 'text-[#9ca3af]'">+{{ a.xp }}</span>
+            <span class="text-xs tabular-nums text-[#9ca3af] dark:text-white/40">+{{ a.xp }}</span>
           </li>
         </ul>
 
-        <div class="mt-4 flex items-center justify-between border-t pt-4 text-xs" :class="dark ? 'border-white/10 text-white/40' : 'border-black/5 text-[#9ca3af]'">
-          <span>Press <kbd class="kbd" :class="dark ? 'border-white/15' : 'border-black/10'">/</kbd> for the terminal</span>
+        <div class="mt-4 flex items-center justify-between border-t pt-4 text-xs border-black/5 text-[#9ca3af] dark:border-white/10 dark:text-white/40">
+          <span>Press <kbd class="kbd border-black/10 dark:border-white/15">/</kbd> for the terminal</span>
           <button type="button" class="font-medium transition-colors hover:text-teal-600" @click="quest.reset()">
             Reset progress
           </button>
@@ -105,10 +102,6 @@
 import { ref, onMounted, onBeforeUnmount } from "vue";
 import { Icon } from "@iconify/vue";
 import { useQuest } from "~/composables/useQuest";
-
-defineProps({
-  dark: { type: Boolean, default: false },
-});
 
 const quest = useQuest();
 const open = ref(false);

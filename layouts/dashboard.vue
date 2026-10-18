@@ -1,7 +1,7 @@
 <template>
   <div
     class="portfolio min-h-screen flex flex-col relative transition-colors duration-500"
-    :class="[isDarkMode ? 'dark' : '', revealReady ? 'reveal-ready' : '']"
+    :class="{ 'reveal-ready': revealReady }"
   >
     <!-- Atmosphere -->
     <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
@@ -14,8 +14,7 @@
     <!-- Top nav -->
     <header class="fixed inset-x-0 top-0 z-50">
       <div
-        class="border-b backdrop-blur-xl transition-colors duration-500"
-        :class="isDarkMode ? 'border-white/10 bg-[#0b0d12]/80' : 'border-black/5 bg-[#f5f6f8]/80'"
+        class="border-b backdrop-blur-xl transition-colors duration-500 border-black/5 bg-[#f5f6f8]/80 dark:border-white/10 dark:bg-[#0b0d12]/80"
       >
         <nav
           class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:px-8"
@@ -27,14 +26,13 @@
             @click="onLogoClick"
           >
             <span
-              class="logo-mark font-display flex h-9 w-9 items-center justify-center rounded-xl text-sm font-bold transition-colors duration-500"
-              :class="[isDarkMode ? 'bg-white text-[#0b0d12]' : 'bg-[#111318] text-white', { 'is-spinning': logoSpinning }]"
+              class="logo-mark font-display flex h-9 w-9 items-center justify-center rounded-xl text-sm font-bold transition-colors duration-500 bg-[#111318] text-white dark:bg-white dark:text-[#0b0d12]"
+              :class="{ 'is-spinning': logoSpinning }"
             >
               G
             </span>
             <span
-              class="font-display hidden text-sm font-semibold leading-normal tracking-tight sm:block"
-              :class="isDarkMode ? 'text-white' : 'text-[#111318]'"
+              class="font-display hidden text-sm font-semibold leading-normal tracking-tight sm:block text-[#111318] dark:text-white"
             >
               Franklin Agu
             </span>
@@ -45,8 +43,7 @@
               v-for="link in navLinks"
               :key="link.href"
               :href="link.href"
-              class="nav-link font-medium transition-colors duration-300"
-              :class="isDarkMode ? 'text-white/55 hover:text-white' : 'text-[#111318]/55 hover:text-[#111318]'"
+              class="nav-link font-medium transition-colors duration-300 text-[#111318]/55 hover:text-[#111318] dark:text-white/55 dark:hover:text-white"
             >
               {{ link.label }}
             </a>
@@ -54,12 +51,11 @@
 
           <div class="flex items-center gap-2">
             <ClientOnly>
-              <QuestBadge :dark="isDarkMode" />
+              <QuestBadge />
             </ClientOnly>
             <button
               type="button"
-              class="hidden items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-colors duration-300 disabled:cursor-not-allowed disabled:opacity-50 md:inline-flex"
-              :class="isDarkMode ? 'bg-white text-[#0b0d12] hover:bg-white/90' : 'bg-[#111318] text-white hover:bg-[#111318]/90'"
+              class="hidden items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-colors duration-300 disabled:cursor-not-allowed disabled:opacity-50 md:inline-flex bg-[#111318] text-white hover:bg-[#111318]/90 dark:bg-white dark:text-[#0b0d12] dark:hover:bg-white/90"
               :disabled="cvExporting"
               @click="exportCvToWord"
             >
@@ -67,8 +63,7 @@
             </button>
             <button
               type="button"
-              class="rounded-xl p-2.5 transition-colors duration-300"
-              :class="isDarkMode ? 'text-white/70 hover:bg-white/10' : 'text-[#111318]/70 hover:bg-black/5'"
+              class="rounded-xl p-2.5 transition-colors duration-300 text-[#111318]/70 hover:bg-black/5 dark:text-white/70 dark:hover:bg-white/10"
               aria-label="Open terminal"
               title="Terminal (press /)"
               @click="openTerminal"
@@ -77,17 +72,16 @@
             </button>
             <button
               type="button"
-              class="rounded-xl p-2.5 transition-colors duration-300"
-              :class="isDarkMode ? 'text-white/70 hover:bg-white/10' : 'text-[#111318]/70 hover:bg-black/5'"
+              class="rounded-xl p-2.5 transition-colors duration-300 text-[#111318]/70 hover:bg-black/5 dark:text-white/70 dark:hover:bg-white/10"
               aria-label="Toggle dark mode"
               @click="toggleDarkMode"
             >
-              <Icon :icon="isDarkMode ? 'ph:sun' : 'ph:moon'" class="h-5 w-5" />
+              <Icon icon="ph:moon" class="h-5 w-5 dark:hidden" />
+              <Icon icon="ph:sun" class="hidden h-5 w-5 dark:block" />
             </button>
             <button
               type="button"
-              class="rounded-xl p-2.5 transition-colors duration-300 md:hidden [-webkit-tap-highlight-color:transparent]"
-              :class="isDarkMode ? 'text-white/70 hover:bg-white/10' : 'text-[#111318]/70 hover:bg-black/5'"
+              class="rounded-xl p-2.5 transition-colors duration-300 md:hidden [-webkit-tap-highlight-color:transparent] text-[#111318]/70 hover:bg-black/5 dark:text-white/70 dark:hover:bg-white/10"
               :aria-expanded="navOpen"
               aria-controls="mobile-nav-menu"
               :aria-label="navOpen ? 'Close menu' : 'Open menu'"
@@ -102,24 +96,21 @@
       <div
         id="mobile-nav-menu"
         v-show="navOpen"
-        class="border-b px-5 py-3 backdrop-blur-xl md:hidden"
-        :class="isDarkMode ? 'border-white/10 bg-[#0b0d12]/95' : 'border-black/5 bg-[#f5f6f8]/95'"
+        class="border-b px-5 py-3 backdrop-blur-xl md:hidden border-black/5 bg-[#f5f6f8]/95 dark:border-white/10 dark:bg-[#0b0d12]/95"
       >
         <div class="mx-auto flex max-w-6xl flex-col gap-1">
           <a
             v-for="link in navLinks"
             :key="link.href"
             :href="link.href"
-            class="rounded-xl px-3 py-3 text-sm font-medium transition-colors duration-300"
-            :class="isDarkMode ? 'text-white/80 hover:bg-white/10' : 'text-[#111318]/80 hover:bg-black/5'"
+            class="rounded-xl px-3 py-3 text-sm font-medium transition-colors duration-300 text-[#111318]/80 hover:bg-black/5 dark:text-white/80 dark:hover:bg-white/10"
             @click="navOpen = false"
           >
             {{ link.label }}
           </a>
           <button
             type="button"
-            class="mt-2 rounded-xl px-3 py-3 text-left text-sm font-semibold transition-colors duration-300 disabled:opacity-50"
-            :class="isDarkMode ? 'bg-white text-[#0b0d12]' : 'bg-[#111318] text-white'"
+            class="mt-2 rounded-xl px-3 py-3 text-left text-sm font-semibold transition-colors duration-300 disabled:opacity-50 bg-[#111318] text-white dark:bg-white dark:text-[#0b0d12]"
             :disabled="cvExporting"
             @click="exportCvToWord(); navOpen = false"
           >
@@ -140,7 +131,6 @@
         <ClientOnly>
           <BugHunt
             ref="bugHunt"
-            :dark="isDarkMode"
             @spawn="onBugsSpawn"
             @squash="onBugSquash"
             @cleared="onBugsCleared"
@@ -149,28 +139,24 @@
         <div class="relative z-10 mx-auto grid w-full max-w-6xl gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-16">
           <div class="hero-copy space-y-8">
             <p
-              class="text-xs font-semibold uppercase tracking-[0.28em]"
-              :class="isDarkMode ? 'text-teal-300/80' : 'text-teal-800'"
+              class="text-xs font-semibold uppercase tracking-[0.28em] text-teal-800 dark:text-teal-300/80"
             >
               Software Engineer
             </p>
             <h1
-              class="font-display text-[clamp(3.4rem,11vw,7.5rem)] font-bold leading-[1.15] tracking-[-0.04em]"
-              :class="isDarkMode ? 'text-white' : 'text-[#111318]'"
+              class="font-display text-[clamp(3.4rem,11vw,7.5rem)] font-bold leading-[1.15] tracking-[-0.04em] text-[#111318] dark:text-white"
             >
               Franklin<br />Agu
             </h1>
             <p
-              class="max-w-xl text-lg leading-[1.75] sm:text-xl"
-              :class="isDarkMode ? 'text-white/60' : 'text-[#3a3f4b]'"
+              class="max-w-xl text-lg leading-[1.75] sm:text-xl text-[#3a3f4b] dark:text-white/60"
             >
               Web architecture and deployment. Six years across software engineering and technical support, resolving production issues in web apps, agentic services and serverless architectures.
             </p>
             <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
               <button
                 type="button"
-                class="group inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold transition-all duration-300"
-                :class="isDarkMode ? 'bg-white text-[#0b0d12] hover:bg-white/90' : 'bg-[#111318] text-white hover:bg-[#111318]/90'"
+                class="group inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold transition-all duration-300 bg-[#111318] text-white hover:bg-[#111318]/90 dark:bg-white dark:text-[#0b0d12] dark:hover:bg-white/90"
                 @click="scrollToSection('projects')"
               >
                 Explore my work
@@ -178,22 +164,20 @@
               </button>
               <button
                 type="button"
-                class="inline-flex items-center justify-center gap-2 rounded-xl border px-6 py-3.5 text-sm font-semibold transition-all duration-300"
-                :class="isDarkMode ? 'border-white/15 text-white hover:bg-white/5' : 'border-black/10 text-[#111318] hover:bg-black/[0.03]'"
+                class="inline-flex items-center justify-center gap-2 rounded-xl border px-6 py-3.5 text-sm font-semibold transition-all duration-300 border-black/10 text-[#111318] hover:bg-black/[0.03] dark:border-white/15 dark:text-white dark:hover:bg-white/5"
                 @click="scrollToSection('contact')"
               >
                 Get in touch
               </button>
             </div>
             <div
-              class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm"
-              :class="isDarkMode ? 'text-white/50' : 'text-[#6b7280]'"
+              class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-[#6b7280] dark:text-white/50"
               aria-live="polite"
             >
               <span v-if="bugsRemaining !== null" class="inline-flex items-center gap-2">
                 <Icon :icon="bugsRemaining ? 'ph:bug-beetle-fill' : 'ph:shield-check-fill'" class="h-4 w-4 text-teal-600" />
                 <template v-if="bugsRemaining">
-                  <span class="font-semibold tabular-nums" :class="isDarkMode ? 'text-white/80' : 'text-[#111318]'">{{ bugsRemaining }}</span>
+                  <span class="font-semibold tabular-nums text-[#111318] dark:text-white/80">{{ bugsRemaining }}</span>
                   {{ bugsRemaining === 1 ? "bug" : "bugs" }} loose in production. Catch them.
                 </template>
                 <template v-else>
@@ -205,7 +189,7 @@
               </span>
               <span class="hidden items-center gap-1.5 sm:inline-flex">
                 Press
-                <kbd class="kbd" :class="isDarkMode ? 'border-white/15 text-white/70' : 'border-black/10 text-[#111318]/70'">/</kbd>
+                <kbd class="kbd border-black/10 text-[#111318]/70 dark:border-white/15 dark:text-white/70">/</kbd>
                 for the terminal
               </span>
             </div>
@@ -213,35 +197,33 @@
 
           <div class="hero-panel relative hidden lg:block">
             <div
-              class="relative rounded-[2rem] border p-8"
-              :class="isDarkMode ? 'border-white/10 bg-white/[0.03]' : 'border-black/5 bg-white/70'"
+              class="relative rounded-[2rem] border p-8 border-black/5 bg-white/70 dark:border-white/10 dark:bg-white/[0.03]"
             >
               <div class="space-y-8">
                 <div>
-                  <p class="text-xs font-semibold uppercase tracking-[0.22em]" :class="isDarkMode ? 'text-white/40' : 'text-[#6b7280]'">
+                  <p class="text-xs font-semibold uppercase tracking-[0.22em] text-[#6b7280] dark:text-white/40">
                     Based in
                   </p>
-                  <p class="mt-2 font-display text-2xl font-semibold leading-[1.35]" :class="isDarkMode ? 'text-white' : 'text-[#111318]'">
+                  <p class="mt-2 font-display text-2xl font-semibold leading-[1.35] text-[#111318] dark:text-white">
                     Derby, England, UK
                   </p>
-                  <p class="mt-1 text-sm leading-[1.7]" :class="isDarkMode ? 'text-white/45' : 'text-[#6b7280]'">
+                  <p class="mt-1 text-sm leading-[1.7] text-[#6b7280] dark:text-white/45">
                     Happy to cover weekend and holiday on-call rotations
                   </p>
                 </div>
-                <div class="h-px w-full" :class="isDarkMode ? 'bg-white/10' : 'bg-black/5'" />
+                <div class="h-px w-full bg-black/5 dark:bg-white/10" />
                 <div>
-                  <p class="text-xs font-semibold uppercase tracking-[0.22em]" :class="isDarkMode ? 'text-white/40' : 'text-[#6b7280]'">
+                  <p class="text-xs font-semibold uppercase tracking-[0.22em] text-[#6b7280] dark:text-white/40">
                     Focus
                   </p>
-                  <p class="mt-2 text-base leading-[1.75]" :class="isDarkMode ? 'text-white/70' : 'text-[#3a3f4b]'">
+                  <p class="mt-2 text-base leading-[1.75] text-[#3a3f4b] dark:text-white/70">
                     Production troubleshooting · Vercel · Nuxt.js · TypeScript
                   </p>
                 </div>
-                <div class="h-px w-full" :class="isDarkMode ? 'bg-white/10' : 'bg-black/5'" />
+                <div class="h-px w-full bg-black/5 dark:bg-white/10" />
                 <button
                   type="button"
-                  class="inline-flex items-center gap-2 text-sm font-semibold transition-colors duration-300"
-                  :class="isDarkMode ? 'text-teal-300 hover:text-teal-200' : 'text-teal-800 hover:text-teal-950'"
+                  class="inline-flex items-center gap-2 text-sm font-semibold transition-colors duration-300 text-teal-800 hover:text-teal-950 dark:text-teal-300 dark:hover:text-teal-200"
                   :disabled="cvExporting"
                   @click="exportCvToWord"
                 >
@@ -258,24 +240,24 @@
       <section id="about" class="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32">
         <div class="mb-14 max-w-2xl space-y-4" data-reveal>
           <p class="section-kicker">01 · About</p>
-          <h2 class="font-display text-4xl font-bold leading-[1.2] tracking-tight pb-[0.1em] sm:text-5xl" :class="isDarkMode ? 'text-white' : 'text-[#111318]'">
+          <h2 class="font-display text-4xl font-bold leading-[1.2] tracking-tight pb-[0.1em] sm:text-5xl text-[#111318] dark:text-white">
             About me
           </h2>
-          <p class="text-lg" :class="isDarkMode ? 'text-white/55' : 'text-[#6b7280]'">
+          <p class="text-lg text-[#6b7280] dark:text-white/55">
             The journey, the stack, and what I care about.
           </p>
         </div>
 
         <div class="grid gap-14 lg:grid-cols-[1.2fr_0.8fr] lg:gap-20">
-          <div class="space-y-5 text-base leading-relaxed sm:text-lg" :class="isDarkMode ? 'text-white/70' : 'text-[#3a3f4b]'" data-reveal>
+          <div class="space-y-5 text-base leading-relaxed sm:text-lg text-[#3a3f4b] dark:text-white/70" data-reveal>
             <p>
               Software Engineer with
-              <span class="font-semibold" :class="isDarkMode ? 'text-white' : 'text-[#111318]'">six years across software engineering and technical support</span>.
+              <span class="font-semibold text-[#111318] dark:text-white">six years across software engineering and technical support</span>.
               I resolve production issues in web apps, agentic services and serverless architectures.
             </p>
             <p>
               I deploy on
-              <span class="font-semibold" :class="isDarkMode ? 'text-white' : 'text-[#111318]'">Vercel with Nuxt.js and TypeScript</span>,
+              <span class="font-semibold text-[#111318] dark:text-white">Vercel with Nuxt.js and TypeScript</span>,
               and trace problems through HTTP requests, auth headers, SQL and SSR hydration edge cases.
             </p>
             <p>
@@ -283,7 +265,7 @@
             </p>
             <p>
               Holds an
-              <span class="font-semibold" :class="isDarkMode ? 'text-white' : 'text-[#111318]'">MSc in Cybersecurity (Distinction, University of Derby)</span>.
+              <span class="font-semibold text-[#111318] dark:text-white">MSc in Cybersecurity (Distinction, University of Derby)</span>.
             </p>
           </div>
 
@@ -291,16 +273,15 @@
             <div
               v-for="(group, index) in skillGroups"
               :key="group.title"
-              class="skill-row group border-t pt-5"
-              :class="isDarkMode ? 'border-white/10' : 'border-black/5'"
+              class="skill-row group border-t pt-5 border-black/5 dark:border-white/10"
               :style="{ '--reveal-delay': `${index * 70}ms` }"
               data-reveal
             >
-              <h3 class="flex items-center gap-2 font-display text-sm font-semibold leading-snug tracking-tight pb-[0.06em]" :class="isDarkMode ? 'text-white' : 'text-[#111318]'">
+              <h3 class="flex items-center gap-2 font-display text-sm font-semibold leading-snug tracking-tight pb-[0.06em] text-[#111318] dark:text-white">
                 <span class="skill-dot h-1.5 w-1.5 rounded-full bg-teal-500" />
                 {{ group.title }}
               </h3>
-              <p class="mt-2 text-sm leading-relaxed" :class="isDarkMode ? 'text-white/50' : 'text-[#6b7280]'">
+              <p class="mt-2 text-sm leading-relaxed text-[#6b7280] dark:text-white/50">
                 {{ group.items }}
               </p>
             </div>
@@ -312,10 +293,10 @@
       <section id="experience" class="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32">
         <div class="mb-14 max-w-2xl space-y-4" data-reveal>
           <p class="section-kicker">02 · Experience</p>
-          <h2 class="font-display text-4xl font-bold leading-[1.2] tracking-tight pb-[0.1em] sm:text-5xl" :class="isDarkMode ? 'text-white' : 'text-[#111318]'">
+          <h2 class="font-display text-4xl font-bold leading-[1.2] tracking-tight pb-[0.1em] sm:text-5xl text-[#111318] dark:text-white">
             Where I've worked
           </h2>
-          <p class="text-lg" :class="isDarkMode ? 'text-white/55' : 'text-[#6b7280]'">
+          <p class="text-lg text-[#6b7280] dark:text-white/55">
             My professional journey so far.
           </p>
         </div>
@@ -324,15 +305,14 @@
           <article
             v-for="tab in experienceTabs"
             :key="tab.label"
-            class="border-t py-10 first:border-t-0 first:pt-0"
-            :class="isDarkMode ? 'border-white/10' : 'border-black/5'"
+            class="border-t py-10 first:border-t-0 first:pt-0 border-black/5 dark:border-white/10"
             data-reveal
           >
             <div class="mb-6 flex flex-col gap-2 sm:mb-8 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-              <h3 class="font-display text-xl font-semibold leading-snug tracking-tight pb-[0.08em] sm:text-2xl" :class="isDarkMode ? 'text-white' : 'text-[#111318]'">
+              <h3 class="font-display text-xl font-semibold leading-snug tracking-tight pb-[0.08em] sm:text-2xl text-[#111318] dark:text-white">
                 {{ tab.label }}
               </h3>
-              <p class="shrink-0 text-sm tabular-nums" :class="isDarkMode ? 'text-white/45' : 'text-[#6b7280]'">
+              <p class="shrink-0 text-sm tabular-nums text-[#6b7280] dark:text-white/45">
                 <span v-if="!tab.completed" class="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-teal-500 align-middle" />
                 {{ tab.date }}
               </p>
@@ -343,10 +323,10 @@
                 :key="item.title"
                 class="grid gap-2 sm:grid-cols-[220px_1fr] sm:gap-10"
               >
-                <h4 class="text-sm font-semibold" :class="isDarkMode ? 'text-white' : 'text-[#111318]'">
+                <h4 class="text-sm font-semibold text-[#111318] dark:text-white">
                   {{ item.title }}
                 </h4>
-                <p class="text-sm leading-relaxed" :class="isDarkMode ? 'text-white/55' : 'text-[#6b7280]'">
+                <p class="text-sm leading-relaxed text-[#6b7280] dark:text-white/55">
                   {{ item.description }}
                 </p>
               </div>
@@ -359,19 +339,18 @@
       <section class="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32">
         <div class="mb-10 space-y-4" data-reveal>
           <p class="section-kicker">03 · Highlight</p>
-          <h2 class="font-display text-4xl font-bold leading-[1.2] tracking-tight pb-[0.1em] sm:text-5xl" :class="isDarkMode ? 'text-white' : 'text-[#111318]'">
+          <h2 class="font-display text-4xl font-bold leading-[1.2] tracking-tight pb-[0.1em] sm:text-5xl text-[#111318] dark:text-white">
             Key technical project
           </h2>
         </div>
         <blockquote
-          class="max-w-4xl border-l-2 pl-6 sm:pl-10"
-          :class="isDarkMode ? 'border-teal-400/60' : 'border-teal-700'"
+          class="max-w-4xl border-l-2 pl-6 sm:pl-10 border-teal-700 dark:border-teal-400/60"
           data-reveal
         >
-          <p class="font-display text-2xl font-semibold leading-[1.25] tracking-tight pb-[0.1em] sm:text-4xl" :class="isDarkMode ? 'text-white' : 'text-[#111318]'">
+          <p class="font-display text-2xl font-semibold leading-[1.25] tracking-tight pb-[0.1em] sm:text-4xl text-[#111318] dark:text-white">
             Storvv: cloud inventory platform deployed on Vercel.
           </p>
-          <p class="mt-5 max-w-3xl text-base leading-relaxed sm:text-lg" :class="isDarkMode ? 'text-white/55' : 'text-[#6b7280]'">
+          <p class="mt-5 max-w-3xl text-base leading-relaxed sm:text-lg text-[#6b7280] dark:text-white/55">
             Founded and built a multi-tenant SaaS app for real-time inventory using Vue 3, Nuxt and TypeScript, running continuous deployment on Vercel with edge routing, custom domains and automated logging.
           </p>
         </blockquote>
@@ -381,25 +360,22 @@
       <section class="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32">
         <div class="mb-14 space-y-4" data-reveal>
           <p class="section-kicker">04 · Education</p>
-          <h2 class="font-display text-4xl font-bold leading-[1.2] tracking-tight pb-[0.1em] sm:text-5xl" :class="isDarkMode ? 'text-white' : 'text-[#111318]'">
+          <h2 class="font-display text-4xl font-bold leading-[1.2] tracking-tight pb-[0.1em] sm:text-5xl text-[#111318] dark:text-white">
             Education
           </h2>
         </div>
-        <div class="grid gap-0 border-t md:grid-cols-2" :class="isDarkMode ? 'border-white/10' : 'border-black/5'" data-reveal>
+        <div class="grid gap-0 border-t md:grid-cols-2 border-black/5 dark:border-white/10" data-reveal>
           <div
             v-for="(edu, index) in education"
             :key="edu.degree"
-            class="py-8 md:pr-10"
-            :class="[
-              index === 0 ? 'md:border-r md:pr-12' : 'md:pl-12',
-              isDarkMode ? 'border-white/10' : 'border-black/5',
-            ]"
+            class="py-8 md:pr-10 border-black/5 dark:border-white/10"
+            :class="index === 0 ? 'md:border-r md:pr-12' : 'md:pl-12'"
           >
-            <p class="text-sm tabular-nums" :class="isDarkMode ? 'text-white/40' : 'text-[#6b7280]'">{{ edu.year }}</p>
-            <h3 class="font-display mt-3 text-xl font-semibold leading-snug tracking-tight pb-[0.08em] sm:text-2xl" :class="isDarkMode ? 'text-white' : 'text-[#111318]'">
+            <p class="text-sm tabular-nums text-[#6b7280] dark:text-white/40">{{ edu.year }}</p>
+            <h3 class="font-display mt-3 text-xl font-semibold leading-snug tracking-tight pb-[0.08em] sm:text-2xl text-[#111318] dark:text-white">
               {{ edu.degree }}
             </h3>
-            <p class="mt-2 text-sm" :class="isDarkMode ? 'text-white/50' : 'text-[#6b7280]'">{{ edu.school }}</p>
+            <p class="mt-2 text-sm text-[#6b7280] dark:text-white/50">{{ edu.school }}</p>
           </div>
         </div>
       </section>
@@ -408,10 +384,10 @@
       <section id="projects" class="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32">
         <div class="mb-14 max-w-2xl space-y-4" data-reveal>
           <p class="section-kicker">05 · Projects</p>
-          <h2 class="font-display text-4xl font-bold leading-[1.2] tracking-tight pb-[0.1em] sm:text-5xl" :class="isDarkMode ? 'text-white' : 'text-[#111318]'">
+          <h2 class="font-display text-4xl font-bold leading-[1.2] tracking-tight pb-[0.1em] sm:text-5xl text-[#111318] dark:text-white">
             Selected work
           </h2>
-          <p class="text-lg" :class="isDarkMode ? 'text-white/55' : 'text-[#6b7280]'">
+          <p class="text-lg text-[#6b7280] dark:text-white/55">
             Things I've designed, built, and shipped.
           </p>
         </div>
@@ -423,10 +399,7 @@
             :href="project.url"
             target="_blank"
             rel="noopener noreferrer"
-            class="tilt-card group relative flex flex-col rounded-2xl border p-6 sm:p-7"
-            :class="isDarkMode
-              ? 'border-white/10 bg-white/[0.02] hover:border-white/20 hover:bg-white/[0.04]'
-              : 'border-black/5 bg-white/60 hover:border-black/10 hover:bg-white'"
+            class="tilt-card group relative flex flex-col rounded-2xl border p-6 sm:p-7 border-black/5 bg-white/60 hover:border-black/10 hover:bg-white dark:border-white/10 dark:bg-white/[0.02] dark:hover:border-white/20 dark:hover:bg-white/[0.04]"
             :style="{ '--reveal-delay': `${(index % 2) * 90}ms` }"
             data-reveal
             @pointermove="onCardMove"
@@ -434,22 +407,21 @@
             @click="quest.unlock('project')"
           >
             <div class="mb-8 flex items-start justify-between gap-4">
-              <p class="text-xs font-semibold uppercase tracking-[0.18em]" :class="isDarkMode ? 'text-white/40' : 'text-[#6b7280]'">
+              <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#6b7280] dark:text-white/40">
                 {{ project.tag }}
               </p>
               <Icon
                 icon="ph:arrow-up-right"
-                class="h-5 w-5 shrink-0 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                :class="isDarkMode ? 'text-white/30 group-hover:text-white' : 'text-black/25 group-hover:text-[#111318]'"
+                class="h-5 w-5 shrink-0 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 text-black/25 group-hover:text-[#111318] dark:text-white/30 dark:group-hover:text-white"
               />
             </div>
-            <h3 class="font-display text-xl font-semibold leading-snug tracking-tight pb-[0.08em]" :class="isDarkMode ? 'text-white' : 'text-[#111318]'">
+            <h3 class="font-display text-xl font-semibold leading-snug tracking-tight pb-[0.08em] text-[#111318] dark:text-white">
               {{ project.name }}
             </h3>
-            <p class="mt-3 flex-grow text-sm leading-relaxed" :class="isDarkMode ? 'text-white/50' : 'text-[#6b7280]'">
+            <p class="mt-3 flex-grow text-sm leading-relaxed text-[#6b7280] dark:text-white/50">
               {{ project.description }}
             </p>
-            <p class="mt-6 text-xs" :class="isDarkMode ? 'text-white/30' : 'text-[#9ca3af]'">
+            <p class="mt-6 text-xs text-[#9ca3af] dark:text-white/30">
               {{ project.host }}
             </p>
           </a>
@@ -460,10 +432,10 @@
       <section id="arcade" class="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32">
         <div class="mb-14 max-w-2xl space-y-4" data-reveal>
           <p class="section-kicker">06 · Arcade</p>
-          <h2 class="font-display text-4xl font-bold leading-[1.2] tracking-tight pb-[0.1em] sm:text-5xl" :class="isDarkMode ? 'text-white' : 'text-[#111318]'">
+          <h2 class="font-display text-4xl font-bold leading-[1.2] tracking-tight pb-[0.1em] sm:text-5xl text-[#111318] dark:text-white">
             Take a break
           </h2>
-          <p class="text-lg" :class="isDarkMode ? 'text-white/55' : 'text-[#6b7280]'">
+          <p class="text-lg text-[#6b7280] dark:text-white/55">
             A few mini games I built into this site. Every one earns XP.
           </p>
         </div>
@@ -473,10 +445,7 @@
             v-for="(game, index) in arcadeGames"
             :key="game.id"
             type="button"
-            class="tilt-card group relative flex flex-col rounded-2xl border p-6 text-left"
-            :class="isDarkMode
-              ? 'border-white/10 bg-white/[0.02] hover:border-white/20 hover:bg-white/[0.04]'
-              : 'border-black/5 bg-white/60 hover:border-black/10 hover:bg-white'"
+            class="tilt-card group relative flex flex-col rounded-2xl border p-6 text-left border-black/5 bg-white/60 hover:border-black/10 hover:bg-white dark:border-white/10 dark:bg-white/[0.02] dark:hover:border-white/20 dark:hover:bg-white/[0.04]"
             :style="{ '--reveal-delay': `${index * 80}ms` }"
             data-reveal
             @pointermove="onCardMove"
@@ -484,20 +453,19 @@
             @click="game.run"
           >
             <span
-              class="arcade-icon mb-8 flex h-12 w-12 items-center justify-center rounded-2xl"
-              :class="isDarkMode ? 'bg-teal-400/10 text-teal-300' : 'bg-teal-700/10 text-teal-800'"
+              class="arcade-icon mb-8 flex h-12 w-12 items-center justify-center rounded-2xl bg-teal-700/10 text-teal-800 dark:bg-teal-400/10 dark:text-teal-300"
             >
               <Icon :icon="game.icon" class="h-6 w-6" />
             </span>
-            <span class="font-display text-xl font-semibold leading-snug tracking-tight pb-[0.08em]" :class="isDarkMode ? 'text-white' : 'text-[#111318]'">
+            <span class="font-display text-xl font-semibold leading-snug tracking-tight pb-[0.08em] text-[#111318] dark:text-white">
               {{ game.title }}
             </span>
-            <span class="mt-2 flex-grow text-sm leading-relaxed" :class="isDarkMode ? 'text-white/50' : 'text-[#6b7280]'">
+            <span class="mt-2 flex-grow text-sm leading-relaxed text-[#6b7280] dark:text-white/50">
               {{ game.description }}
             </span>
             <span class="mt-6 flex items-center justify-between gap-3 text-xs">
-              <span class="tabular-nums" :class="isDarkMode ? 'text-white/35' : 'text-[#9ca3af]'">{{ game.stat }}</span>
-              <span class="inline-flex items-center gap-1 font-semibold" :class="isDarkMode ? 'text-teal-300' : 'text-teal-800'">
+              <span class="tabular-nums text-[#9ca3af] dark:text-white/35">{{ game.stat }}</span>
+              <span class="inline-flex items-center gap-1 font-semibold text-teal-800 dark:text-teal-300">
                 {{ game.action }}
                 <Icon icon="ph:arrow-right-bold" class="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
               </span>
@@ -510,48 +478,45 @@
       <section id="contact" class="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32">
         <div class="mb-14 space-y-4" data-reveal>
           <p class="section-kicker">07 · Contact</p>
-          <h2 class="font-display text-4xl font-bold leading-[1.2] tracking-tight pb-[0.1em] sm:text-5xl" :class="isDarkMode ? 'text-white' : 'text-[#111318]'">
+          <h2 class="font-display text-4xl font-bold leading-[1.2] tracking-tight pb-[0.1em] sm:text-5xl text-[#111318] dark:text-white">
             Get in touch
           </h2>
         </div>
 
         <div
-          class="rounded-[2rem] border"
-          :class="isDarkMode ? 'border-white/10 bg-white/[0.02]' : 'border-black/5 bg-white/70'"
+          class="rounded-[2rem] border border-black/5 bg-white/70 dark:border-white/10 dark:bg-white/[0.02]"
           data-reveal
         >
           <div class="grid lg:grid-cols-5">
             <div class="flex flex-col justify-between gap-10 p-8 sm:p-12 lg:col-span-3 lg:p-14">
               <div class="space-y-5">
-                <p class="text-sm font-medium" :class="isDarkMode ? 'text-teal-300' : 'text-teal-800'">
+                <p class="text-sm font-medium text-teal-800 dark:text-teal-300">
                   Open to new opportunities
                 </p>
-                <h3 class="font-display text-4xl font-bold leading-[1.2] tracking-tight pb-[0.12em] sm:text-5xl" :class="isDarkMode ? 'text-white' : 'text-[#111318]'">
+                <h3 class="font-display text-4xl font-bold leading-[1.2] tracking-tight pb-[0.12em] sm:text-5xl text-[#111318] dark:text-white">
                   Let's build<br />something together.
                 </h3>
-                <p class="max-w-xl text-lg leading-relaxed" :class="isDarkMode ? 'text-white/55' : 'text-[#6b7280]'">
+                <p class="max-w-xl text-lg leading-relaxed text-[#6b7280] dark:text-white/55">
                   Software engineering, production troubleshooting, and web architecture and deployment. I'd love to hear about it.
                 </p>
               </div>
               <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
                 <a
                   href="mailto:Gozieagu1@gmail.com"
-                  class="group inline-flex items-center justify-center gap-2 rounded-xl px-7 py-3.5 text-sm font-semibold transition-all duration-300"
-                  :class="isDarkMode ? 'bg-white text-[#0b0d12] hover:bg-white/90' : 'bg-[#111318] text-white hover:bg-[#111318]/90'"
+                  class="group inline-flex items-center justify-center gap-2 rounded-xl px-7 py-3.5 text-sm font-semibold transition-all duration-300 bg-[#111318] text-white hover:bg-[#111318]/90 dark:bg-white dark:text-[#0b0d12] dark:hover:bg-white/90"
                   @click="quest.unlock('hello')"
                 >
                   Say hello
                   <Icon icon="ph:arrow-right" class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </a>
-                <span class="text-sm" :class="isDarkMode ? 'text-white/40' : 'text-[#6b7280]'">
+                <span class="text-sm text-[#6b7280] dark:text-white/40">
                   Usually replies within a day
                 </span>
               </div>
             </div>
 
             <div
-              class="border-t p-4 sm:p-6 lg:col-span-2 lg:border-l lg:border-t-0 lg:p-8"
-              :class="isDarkMode ? 'border-white/10 bg-black/20' : 'border-black/5 bg-black/[0.02]'"
+              class="border-t p-4 sm:p-6 lg:col-span-2 lg:border-l lg:border-t-0 lg:p-8 border-black/5 bg-black/[0.02] dark:border-white/10 dark:bg-black/20"
             >
               <div class="flex h-full flex-col justify-center gap-1">
                 <a
@@ -560,31 +525,29 @@
                   :href="item.href"
                   :target="item.external ? '_blank' : undefined"
                   :rel="item.external ? 'noopener noreferrer' : undefined"
-                  class="group flex items-center gap-4 rounded-xl px-3 py-3.5 transition-colors duration-300"
-                  :class="isDarkMode ? 'hover:bg-white/5' : 'hover:bg-white'"
+                  class="group flex items-center gap-4 rounded-xl px-3 py-3.5 transition-colors duration-300 hover:bg-white dark:hover:bg-white/5"
                   @click="item.href.startsWith('mailto') && quest.unlock('hello')"
                 >
                   <div class="min-w-0 flex-1">
-                    <p class="text-[11px] font-semibold uppercase tracking-[0.18em]" :class="isDarkMode ? 'text-white/35' : 'text-[#9ca3af]'">
+                    <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#9ca3af] dark:text-white/35">
                       {{ item.label }}
                     </p>
-                    <p class="mt-1 truncate text-sm font-medium" :class="isDarkMode ? 'text-white/85' : 'text-[#111318]'">
+                    <p class="mt-1 truncate text-sm font-medium text-[#111318] dark:text-white/85">
                       {{ item.value }}
                     </p>
                   </div>
                   <Icon
                     v-if="item.external || item.href.startsWith('mailto') || item.href.startsWith('tel')"
                     icon="ph:arrow-up-right"
-                    class="h-4 w-4 shrink-0 opacity-0 transition-all duration-300 group-hover:opacity-100"
-                    :class="isDarkMode ? 'text-white/50' : 'text-[#6b7280]'"
+                    class="h-4 w-4 shrink-0 opacity-0 transition-all duration-300 group-hover:opacity-100 text-[#6b7280] dark:text-white/50"
                   />
                 </a>
                 <div class="flex items-center gap-4 rounded-xl px-3 py-3.5">
                   <div class="min-w-0 flex-1">
-                    <p class="text-[11px] font-semibold uppercase tracking-[0.18em]" :class="isDarkMode ? 'text-white/35' : 'text-[#9ca3af]'">
+                    <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#9ca3af] dark:text-white/35">
                       Location
                     </p>
-                    <p class="mt-1 text-sm font-medium" :class="isDarkMode ? 'text-white/85' : 'text-[#111318]'">
+                    <p class="mt-1 text-sm font-medium text-[#111318] dark:text-white/85">
                       Derby, England, UK
                     </p>
                   </div>
@@ -597,54 +560,52 @@
     </main>
 
     <!-- Footer -->
-    <footer class="relative z-10 border-t" :class="isDarkMode ? 'border-white/10' : 'border-black/5'">
+    <footer class="relative z-10 border-t border-black/5 dark:border-white/10">
       <div class="mx-auto max-w-6xl px-5 py-14 sm:px-8">
         <div class="flex flex-col justify-between gap-12 md:flex-row md:items-start">
           <div class="max-w-sm space-y-4">
             <div class="flex items-center gap-3">
               <span
-                class="font-display flex h-9 w-9 items-center justify-center rounded-xl text-sm font-bold"
-                :class="isDarkMode ? 'bg-white text-[#0b0d12]' : 'bg-[#111318] text-white'"
+                class="font-display flex h-9 w-9 items-center justify-center rounded-xl text-sm font-bold bg-[#111318] text-white dark:bg-white dark:text-[#0b0d12]"
               >
                 G
               </span>
-              <span class="font-display text-sm font-semibold" :class="isDarkMode ? 'text-white' : 'text-[#111318]'">
+              <span class="font-display text-sm font-semibold text-[#111318] dark:text-white">
                 Franklin Agu
               </span>
             </div>
-            <p class="text-sm leading-relaxed" :class="isDarkMode ? 'text-white/45' : 'text-[#6b7280]'">
+            <p class="text-sm leading-relaxed text-[#6b7280] dark:text-white/45">
               Software Engineer · web architecture and deployment.
             </p>
           </div>
 
           <div class="flex flex-wrap gap-14">
             <div class="space-y-4">
-              <p class="text-[11px] font-semibold uppercase tracking-[0.22em]" :class="isDarkMode ? 'text-white/35' : 'text-[#9ca3af]'">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#9ca3af] dark:text-white/35">
                 Explore
               </p>
               <div class="flex flex-col gap-2.5 text-sm">
-                <a href="#about" class="footer-link" :class="isDarkMode ? 'text-white/55 hover:text-white' : 'text-[#6b7280] hover:text-[#111318]'">About</a>
-                <a href="#projects" class="footer-link" :class="isDarkMode ? 'text-white/55 hover:text-white' : 'text-[#6b7280] hover:text-[#111318]'">Projects</a>
-                <a href="#arcade" class="footer-link" :class="isDarkMode ? 'text-white/55 hover:text-white' : 'text-[#6b7280] hover:text-[#111318]'">Arcade</a>
-                <a href="#contact" class="footer-link" :class="isDarkMode ? 'text-white/55 hover:text-white' : 'text-[#6b7280] hover:text-[#111318]'">Contact</a>
+                <a href="#about" class="footer-link text-[#6b7280] hover:text-[#111318] dark:text-white/55 dark:hover:text-white">About</a>
+                <a href="#projects" class="footer-link text-[#6b7280] hover:text-[#111318] dark:text-white/55 dark:hover:text-white">Projects</a>
+                <a href="#arcade" class="footer-link text-[#6b7280] hover:text-[#111318] dark:text-white/55 dark:hover:text-white">Arcade</a>
+                <a href="#contact" class="footer-link text-[#6b7280] hover:text-[#111318] dark:text-white/55 dark:hover:text-white">Contact</a>
               </div>
             </div>
             <div class="space-y-4">
-              <p class="text-[11px] font-semibold uppercase tracking-[0.22em]" :class="isDarkMode ? 'text-white/35' : 'text-[#9ca3af]'">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#9ca3af] dark:text-white/35">
                 Connect
               </p>
               <div class="flex flex-col gap-2.5 text-sm">
-                <a href="mailto:Gozieagu1@gmail.com" class="footer-link" :class="isDarkMode ? 'text-white/55 hover:text-white' : 'text-[#6b7280] hover:text-[#111318]'">Email</a>
-                <a href="https://www.linkedin.com/in/franklin-agu-85019b209/" target="_blank" rel="noopener noreferrer" class="footer-link" :class="isDarkMode ? 'text-white/55 hover:text-white' : 'text-[#6b7280] hover:text-[#111318]'">LinkedIn</a>
-                <a href="https://github.com/GozzAgu" target="_blank" rel="noopener noreferrer" class="footer-link" :class="isDarkMode ? 'text-white/55 hover:text-white' : 'text-[#6b7280] hover:text-[#111318]'">GitHub</a>
+                <a href="mailto:Gozieagu1@gmail.com" class="footer-link text-[#6b7280] hover:text-[#111318] dark:text-white/55 dark:hover:text-white">Email</a>
+                <a href="https://www.linkedin.com/in/franklin-agu-85019b209/" target="_blank" rel="noopener noreferrer" class="footer-link text-[#6b7280] hover:text-[#111318] dark:text-white/55 dark:hover:text-white">LinkedIn</a>
+                <a href="https://github.com/GozzAgu" target="_blank" rel="noopener noreferrer" class="footer-link text-[#6b7280] hover:text-[#111318] dark:text-white/55 dark:hover:text-white">GitHub</a>
               </div>
             </div>
           </div>
         </div>
 
         <div
-          class="mt-12 flex flex-col items-start justify-between gap-3 border-t pt-6 text-xs sm:flex-row sm:items-center"
-          :class="isDarkMode ? 'border-white/10 text-white/30' : 'border-black/5 text-[#9ca3af]'"
+          class="mt-12 flex flex-col items-start justify-between gap-3 border-t pt-6 text-xs sm:flex-row sm:items-center border-black/5 text-[#9ca3af] dark:border-white/10 dark:text-white/30"
         >
           <p>© {{ new Date().getFullYear() }} Franklin Agu. All rights reserved.</p>
           <p>Built with Nuxt.js & Tailwind CSS</p>
@@ -663,8 +624,7 @@
       <button
         v-show="showScrollToTop"
         type="button"
-        class="fixed bottom-7 right-7 z-50 rounded-xl border p-3.5 transition-colors duration-300"
-        :class="isDarkMode ? 'border-white/10 bg-[#13161d] text-white hover:bg-white/10' : 'border-black/5 bg-white text-[#111318] hover:bg-black/[0.03]'"
+        class="fixed bottom-7 right-7 z-50 rounded-xl border p-3.5 transition-colors duration-300 border-black/5 bg-white text-[#111318] hover:bg-black/[0.03] dark:border-white/10 dark:bg-[#13161d] dark:text-white dark:hover:bg-white/10"
         aria-label="Scroll to top"
         @click="scrollToTop"
       >
@@ -673,13 +633,12 @@
     </Transition>
 
     <ClientOnly>
-      <QuestOverlay :dark="isDarkMode" />
+      <QuestOverlay />
       <TerminalPalette v-model="terminalOpen" :commands="terminalCommands" />
       <ArcadeModal
         :model-value="activeGame === 'snake'"
         title="Packet Snake"
         subtitle="Route data packets. Don't crash the server."
-        :dark="isDarkMode"
         @update:model-value="activeGame = null"
       >
         <PacketSnake :dark="isDarkMode" />
@@ -688,10 +647,9 @@
         :model-value="activeGame === 'memory'"
         title="Stack Memory"
         subtitle="Match every pair in my tech stack."
-        :dark="isDarkMode"
         @update:model-value="activeGame = null"
       >
-        <StackMemory :dark="isDarkMode" />
+        <StackMemory />
       </ArcadeModal>
       <MatrixRain v-model="matrixOpen" />
     </ClientOnly>
@@ -712,7 +670,8 @@ import MatrixRain from "~/components/MatrixRain.vue";
 import PacketSnake from "~/components/games/PacketSnake.vue";
 import StackMemory from "~/components/games/StackMemory.vue";
 
-const isDarkMode = ref(false);
+const colorMode = useColorMode();
+const isDarkMode = computed(() => colorMode.value === "dark");
 const cvExporting = ref(false);
 const showScrollToTop = ref(false);
 const navOpen = ref(false);
@@ -798,9 +757,7 @@ const contactItems = [
 const toggleDarkMode = () => {
   const html = document.documentElement;
   html.classList.add("theme-switching");
-  isDarkMode.value = !isDarkMode.value;
-  localStorage.setItem("darkMode", isDarkMode.value.toString());
-  html.classList.toggle("dark", isDarkMode.value);
+  colorMode.preference = isDarkMode.value ? "light" : "dark";
   nextTick(() => {
     requestAnimationFrame(() => requestAnimationFrame(() => html.classList.remove("theme-switching")));
   });
@@ -1021,8 +978,9 @@ const terminalCommands = {
   theme: {
     description: "Toggle light / dark mode",
     run: () => {
+      const next = isDarkMode.value ? "light" : "dark";
       toggleDarkMode();
-      return `Switched to ${isDarkMode.value ? "dark" : "light"} mode.`;
+      return `Switched to ${next} mode.`;
     },
   },
   bugs: {
@@ -1388,17 +1346,10 @@ const exportCvToWord = async () => {
 };
 
 onMounted(() => {
-  const savedDarkMode = localStorage.getItem("darkMode");
-  if (savedDarkMode !== null) {
-    isDarkMode.value = savedDarkMode === "true";
-  } else {
-    isDarkMode.value = false;
-  }
-
-  if (isDarkMode.value) {
-    document.documentElement.classList.add("dark");
-  } else {
-    document.documentElement.classList.remove("dark");
+  const legacyDarkMode = localStorage.getItem("darkMode");
+  if (legacyDarkMode !== null) {
+    colorMode.preference = legacyDarkMode === "true" ? "dark" : "light";
+    localStorage.removeItem("darkMode");
   }
 
   window.addEventListener("scroll", handleScroll);
