@@ -22,7 +22,8 @@ export function useScrollFx() {
   const measure = (item: Item, vh: number) => {
     const { top, bottom, height } = item.el.getBoundingClientRect();
     if (item.kind === "pin") {
-      const travel = height - vh;
+      // The child can be taller than a phone screen, so use its height rather than the screen's.
+      const travel = height - (item.el.firstElementChild as HTMLElement).offsetHeight;
       item.to = [clamp(-top / (travel > 80 ? travel : height))];
     } else if (item.kind === "panel") {
       item.to = [clamp((vh - top) / (vh * 0.7)), clamp((vh * 1.6 - bottom) / (vh * 0.6))];

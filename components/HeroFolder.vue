@@ -256,19 +256,8 @@ const FRONT =
 }
 
 /* --p comes from the hero's scroll track. Separate translate/scale/rotate leave transform to the hover. */
-.paper-1 {
-  translate: calc(var(--p, 0) * 60px) calc(var(--p, 0) * -40px);
-}
-
-.paper-2 {
-  translate: calc(var(--p, 0) * -10px) calc(var(--p, 0) * -60px);
-}
-
-.paper-3 {
-  translate: calc(var(--p, 0) * -40px) calc(var(--p, 0) * -40px);
-}
-
-@media (min-width: 1024px) and (min-height: 760px) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 1024px) and (min-height: 760px) and (prefers-reduced-motion: no-preference),
+  (max-width: 1023px) and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
   /* Trims the blank lower half as the page grows, leaving a framed screenshot */
   .paper {
     height: calc(210px - var(--p, 0) * 71px);
@@ -279,6 +268,13 @@ const FRONT =
     opacity: calc(1 - var(--p, 0) * 1.6);
   }
 
+  .tag {
+    translate: calc(var(--p, 0) * 700px) calc(var(--p, 0) * -500px);
+    rotate: calc(var(--p, 0) * 300deg);
+  }
+}
+
+@media (min-width: 1024px) and (min-height: 760px) and (prefers-reduced-motion: no-preference) {
   .paper-1 {
     translate: calc(var(--p, 0) * 560px) calc(var(--p, 0) * -140px);
     scale: calc(1 + var(--p, 0) * 1.4);
@@ -309,10 +305,50 @@ const FRONT =
   .back {
     rotate: calc(var(--p, 0) * 10deg);
   }
+}
 
-  .tag {
-    translate: calc(var(--p, 0) * 700px) calc(var(--p, 0) * -500px);
-    rotate: calc(var(--p, 0) * 300deg);
+/* Tall screens: the pages fan out as a vertical stack where the title and folder were */
+@media (max-width: 1023px) and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
+  .folder {
+    --grow: 0.85;
+    --side: 0.6;
+    --mid: -37px;
+    --up: -222px;
+    --down: 118px;
+  }
+
+  .paper-1 {
+    translate: calc(var(--p, 0) * -32px) calc(var(--p, 0) * var(--down));
+    scale: calc(1 + var(--p, 0) * var(--side));
+    rotate: calc(var(--p, 0) * -4deg);
+  }
+
+  .paper-2 {
+    translate: calc(var(--p, 0) * -44px) calc(var(--p, 0) * var(--up));
+    scale: calc(1 + var(--p, 0) * var(--side));
+    rotate: calc(var(--p, 0) * -9deg);
+  }
+
+  .paper-3 {
+    translate: calc(var(--p, 0) * 37px) calc(var(--p, 0) * var(--mid));
+    scale: calc(1 + var(--p, 0) * var(--grow));
+    rotate: calc(var(--p, 0) * 7deg);
+  }
+
+  .front,
+  .back {
+    translate: 0 calc(var(--p, 0) * 260px);
+    opacity: calc(1.2 - var(--p, 0) * 2.4);
+  }
+}
+
+@media (max-width: 1023px) and (orientation: portrait) and (prefers-reduced-motion: no-preference) and (min-width: 640px) {
+  .folder {
+    --grow: 1.4;
+    --side: 1;
+    --mid: -120px;
+    --up: -370px;
+    --down: 90px;
   }
 }
 

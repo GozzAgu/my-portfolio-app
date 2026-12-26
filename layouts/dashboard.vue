@@ -230,8 +230,10 @@
               <span
                 v-for="skill in splitSkills(group.items)"
                 :key="skill"
-                class="rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-sm leading-snug text-white/90"
+                class="skill inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm leading-snug"
+                :style="{ '--c': skillStyle(skill, group).color }"
               >
+                <Icon :icon="skillStyle(skill, group).icon" class="skill-icon h-4 w-4 shrink-0" aria-hidden="true" />
                 {{ skill }}
               </span>
             </dd>
@@ -439,14 +441,13 @@
           </p>
         </div>
 
-        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div data-fx="enter" class="deal grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <button
             v-for="(game, index) in arcadeGames"
             :key="game.id"
             type="button"
             class="tilt-card group relative flex flex-col rounded-2xl border p-6 text-left border-black/5 bg-white/60 hover:border-black/10 hover:bg-white dark:border-white/10 dark:bg-white/[0.02] dark:hover:border-white/20 dark:hover:bg-white/[0.04]"
-            :style="{ '--reveal-delay': `${index * 80}ms` }"
-            data-reveal
+            :style="{ '--i': index }"
             @pointermove="onCardMove"
             @pointerleave="onCardLeave"
             @click="game.run"
@@ -700,28 +701,68 @@ const navLinks = [
 const skillGroups = [
   {
     title: "Platforms",
+    color: "#38bdf8",
     items: "Vercel (Preview Deployments, Edge Functions), v0, Serverless, Agentic services",
   },
   {
     title: "Frameworks",
+    color: "#4ade80",
     items: "Nuxt.js, Vue.js, TypeScript, Node.js, JavaScript, Tailwind CSS",
   },
   {
     title: "Support",
+    color: "#fb7185",
     items: "Root cause analysis, Incident triage, Deployment troubleshooting, Zendesk, ClickUp",
   },
   {
     title: "Data and APIs",
+    color: "#fbbf24",
     items: "SQL, REST APIs, JSON, Webhooks, Firebase, Docker, Git, Postman, Chrome DevTools",
   },
   {
     title: "Documentation",
+    color: "#c084fc",
     items: "Technical writing, Runbooks, Knowledge bases, Developer education",
   },
 ];
 
 const statement =
   "I trace problems through HTTP requests, auth headers, SQL and SSR hydration, then work with Product Engineering to fix them for good.".split(" ");
+
+// Tools use their brand colour (lightened where the original is too dark to read here).
+// Skills with no colour take the one from their group.
+const SKILL_STYLES = {
+  "Vercel (Preview Deployments, Edge Functions)": { icon: "simple-icons:vercel", color: "#ffffff" },
+  v0: { icon: "simple-icons:v0", color: "#d4d4d8" },
+  Serverless: { icon: "ph:cloud-fill" },
+  "Agentic services": { icon: "ph:robot-fill", color: "#a78bfa" },
+  "Nuxt.js": { icon: "simple-icons:nuxt", color: "#00dc82" },
+  "Vue.js": { icon: "simple-icons:vuedotjs", color: "#42d392" },
+  TypeScript: { icon: "simple-icons:typescript", color: "#4b9bff" },
+  "Node.js": { icon: "simple-icons:nodedotjs", color: "#7cc95f" },
+  JavaScript: { icon: "simple-icons:javascript", color: "#f7df1e" },
+  "Tailwind CSS": { icon: "simple-icons:tailwindcss", color: "#22d3ee" },
+  "Root cause analysis": { icon: "ph:magnifying-glass-bold" },
+  "Incident triage": { icon: "ph:siren-fill", color: "#f87171" },
+  "Deployment troubleshooting": { icon: "ph:wrench-fill", color: "#fb923c" },
+  Zendesk: { icon: "simple-icons:zendesk", color: "#5fc7b8" },
+  ClickUp: { icon: "simple-icons:clickup", color: "#9d8cff" },
+  SQL: { icon: "ph:database-fill", color: "#60a5fa" },
+  "REST APIs": { icon: "ph:plugs-connected-fill", color: "#34d399" },
+  JSON: { icon: "ph:brackets-curly-bold" },
+  Webhooks: { icon: "ph:webhooks-logo-fill", color: "#f472b6" },
+  Firebase: { icon: "simple-icons:firebase", color: "#ffa000" },
+  Docker: { icon: "simple-icons:docker", color: "#3ba7ff" },
+  Git: { icon: "simple-icons:git", color: "#ff6a4d" },
+  Postman: { icon: "simple-icons:postman", color: "#ff7f50" },
+  "Chrome DevTools": { icon: "simple-icons:googlechrome", color: "#6ea8ff" },
+  "Technical writing": { icon: "ph:pencil-line-fill" },
+  Runbooks: { icon: "ph:book-open-text-fill", color: "#e879f9" },
+  "Knowledge bases": { icon: "ph:books-fill", color: "#818cf8" },
+  "Developer education": { icon: "ph:graduation-cap-fill", color: "#f0abfc" },
+};
+
+const skillStyle = (skill, group) => ({ icon: "ph:circle-fill", color: group.color, ...SKILL_STYLES[skill] });
 
 // Splits on commas, except those inside brackets
 const splitSkills = (items) => items.split(/,\s*(?![^(]*\))/);
@@ -922,7 +963,7 @@ const onRailFocus = (e) => {
   const rail = projectRail.value;
   const track = rail?.closest(".rail-track");
   const card = e.target.closest("a");
-  const travel = track ? track.offsetHeight - window.innerHeight : 0;
+  const travel = track ? track.offsetHeight - rail.parentElement.offsetHeight : 0;
   if (!card || travel < 80 || getComputedStyle(rail.parentElement).position !== "sticky") return;
   if (!card.matches(":focus-visible")) return;
   const index = [...rail.children].indexOf(card);
@@ -1664,6 +1705,23 @@ onBeforeUnmount(() => {
   }
 }
 
+.skill {
+  color: color-mix(in srgb, var(--c) 45%, #fff);
+  background: color-mix(in srgb, var(--c) 14%, transparent);
+  border-color: color-mix(in srgb, var(--c) 38%, transparent);
+  transition: background-color 0.25s ease, box-shadow 0.25s ease, translate 0.25s ease;
+}
+
+.skill-icon {
+  color: var(--c);
+}
+
+.skill:hover {
+  background: color-mix(in srgb, var(--c) 26%, transparent);
+  box-shadow: 0 6px 24px -6px color-mix(in srgb, var(--c) 60%, transparent);
+  translate: 0 -2px;
+}
+
 .scroll-bar {
   position: absolute;
   inset: 0 0 auto;
@@ -1702,24 +1760,60 @@ onBeforeUnmount(() => {
   transform-origin: 50% 100%;
 }
 
+/* Arcade cards start as one deck and are dealt out, each a little after the last.
+   --col and --row are the distance back to the deck, in cards. */
+.deal > * {
+  --q: clamp(0, var(--p, 1) * 1.4 - var(--i) * 0.12, 1);
+  --away: calc(1 - var(--q));
+  --col: 0;
+  --row: calc(var(--i) * -1);
+  translate:
+    calc(var(--away) * var(--col) * (100% + 1rem))
+    calc(var(--away) * (var(--row) * (100% + 1rem) + 3rem));
+  rotate: calc(var(--away) * (var(--i) - 1.5) * 5deg);
+  opacity: min(1, var(--p, 1) * 5);
+  background-color: #111419;
+  transition: transform 0.25s ease-out, background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.deal > *:hover {
+  background-color: #171b22;
+}
+
+@media (min-width: 640px) {
+  .deal > * {
+    --col: 0.5;
+    --row: 0;
+  }
+
+  .deal > :nth-child(even) {
+    --col: -0.5;
+  }
+
+  .deal > :nth-child(n + 3) {
+    --row: -1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .deal > :nth-child(n) {
+    --col: calc(1.5 - var(--i));
+    --row: 0;
+  }
+}
+
 .rail-title,
 .rail-line {
   display: none;
 }
 
-@media (min-width: 1024px) and (min-height: 760px) and (prefers-reduced-motion: no-preference) {
-  .hero-track {
-    height: 210svh;
-  }
-
+/* Pinned scenes: desktop, plus phones and tablets held upright.
+   Orientation rather than height, because a phone's height changes as its toolbar hides. */
+@media (min-width: 1024px) and (min-height: 760px) and (prefers-reduced-motion: no-preference),
+  (max-width: 1023px) and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
   .hero-track .hero {
     position: sticky;
     top: 0;
-  }
-
-  .hero-track .hero::before {
-    scale: 1 calc(1 + var(--p, 0) * 0.45);
-    transform-origin: 50% 100%;
   }
 
   .hero-track .hero-line-1 {
@@ -1736,20 +1830,6 @@ onBeforeUnmount(() => {
     translate: 0 calc(var(--p, 0) * -46svh);
     scale: calc(1 + var(--p, 0) * 0.5);
     opacity: calc(1.5 - var(--p, 0) * 2.2);
-  }
-
-  .hero-track .hero-copy {
-    translate: calc(var(--p, 0) * -40vw) 0;
-    opacity: calc(1 - var(--p, 0) * 2.6);
-  }
-
-  .hero-track .hero-panel {
-    translate: calc(var(--p, 0) * 40vw) 0;
-    opacity: calc(1 - var(--p, 0) * 2.6);
-  }
-
-  .hero-track .hero-bugs {
-    opacity: calc(1 - var(--p, 0) * 5);
   }
 
   .rail-track {
@@ -1815,6 +1895,68 @@ onBeforeUnmount(() => {
     height: 2px;
     margin: 2.5rem auto 0;
     background: linear-gradient(90deg, #8ccdff, #8ccdff) 0 0 / calc(var(--p, 0) * 100%) 100% no-repeat rgba(255, 255, 255, 0.1);
+  }
+}
+
+@media (min-width: 1024px) and (min-height: 760px) and (prefers-reduced-motion: no-preference) {
+  .hero-track {
+    height: 210svh;
+  }
+
+  .hero-track .hero::before {
+    scale: 1 calc(1 + var(--p, 0) * 0.45);
+    transform-origin: 50% 100%;
+  }
+
+  .hero-track .hero-copy {
+    translate: calc(var(--p, 0) * -40vw) 0;
+    opacity: calc(1 - var(--p, 0) * 2.6);
+  }
+
+  .hero-track .hero-panel {
+    translate: calc(var(--p, 0) * 40vw) 0;
+    opacity: calc(1 - var(--p, 0) * 2.6);
+  }
+
+  .hero-track .hero-bugs {
+    opacity: calc(1 - var(--p, 0) * 5);
+  }
+}
+
+@media (max-width: 1023px) and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
+  /* Extra distance for the hero to stay pinned; its text then scrolls up as usual */
+  .hero-track::after {
+    content: "";
+    display: block;
+    height: 80svh;
+  }
+
+  .rail-track {
+    --card: min(78vw, 24rem);
+    --gap: 1rem;
+    --edge: max(1.25rem, calc((100vw - 78vw) / 2 - 1rem));
+  }
+
+  .rail-stage {
+    padding-top: 6rem;
+  }
+
+  .rail-title {
+    top: 5.25rem;
+    font-size: min(21vw, 13svh);
+    translate: calc(40vw - var(--p, 0) * 90vw) 0;
+  }
+
+  .rail-line {
+    width: calc(100vw - 2.5rem);
+    margin-top: 1.5rem;
+  }
+}
+
+/* No room above the cards on short phones */
+@media (max-width: 1023px) and (max-height: 640px) {
+  .rail-title {
+    visibility: hidden;
   }
 }
 
