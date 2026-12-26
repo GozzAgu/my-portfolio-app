@@ -40,6 +40,7 @@ const BUG_SIZE = 44;
 const FLEE_RADIUS = 110;
 const TOP_SAFE = 96;
 const MARGIN = 28;
+const TEXT_GAP = 18;
 const FIX_WORDS = ["fixed!", "patched!", "resolved!", "shipped!", "closed!", "deployed!"];
 
 const root = ref(null);
@@ -49,6 +50,7 @@ const floaters = ref([]);
 
 const sim = new Map();
 const pointer = { x: 0, y: 0, active: false };
+let blocked = [];
 let raf = 0;
 let last = 0;
 let running = false;
@@ -75,19 +77,67 @@ const steer = (current, target, amount) => {
   return current + Math.max(-amount, Math.min(amount, diff));
 };
 
+/** Hero content marked with data-bug-avoid, as boxes relative to the bug layer. */
+const measureBlocked = () => {
+  const el = root.value;
+  if (!el) return;
+  const origin = el.getBoundingClientRect();
+  const range = document.createRange();
+  blocked = [...el.parentElement.querySelectorAll("[data-bug-avoid]")].flatMap((node) => {
+    range.selectNodeContents(node);
+    const r = range.getBoundingClientRect();
+    if (!r.width || !r.height) return [];
+    return [{
+      left: r.left - origin.left - TEXT_GAP,
+      right: r.right - origin.left + TEXT_GAP,
+      top: r.top - origin.top - TEXT_GAP,
+      bottom: r.bottom - origin.top + TEXT_GAP,
+    }];
+  });
+};
+
+const isBlocked = (x, y) =>
+  blocked.some((r) => x > r.left && x < r.right && y > r.top && y < r.bottom);
+
+const freeSpot = (w, h) => {
+  let spot;
+  for (let i = 0; i < 200; i++) {
+    spot = {
+      x: MARGIN + Math.random() * (w - MARGIN * 2),
+      y: TOP_SAFE + Math.random() * Math.max(40, h - TOP_SAFE - MARGIN),
+    };
+    if (!isBlocked(spot.x, spot.y)) break;
+  }
+  return spot;
+};
+
+/** Text can move after fonts load or the window resizes, so shift any bug it now covers. */
+const refreshBlocked = () => {
+  const el = root.value;
+  if (!el) return;
+  measureBlocked();
+  for (const b of sim.values()) {
+    if (b.squashed) continue;
+    if (isBlocked(b.x, b.y) || b.x > el.clientWidth || b.y > el.clientHeight) {
+      Object.assign(b, freeSpot(el.clientWidth, el.clientHeight));
+      place(b);
+    }
+  }
+};
+
 const spawn = () => {
   const el = root.value;
   if (!el) return;
   const w = el.clientWidth;
   const h = el.clientHeight;
   const count = w < 640 ? 4 : 6;
+  measureBlocked();
   sim.clear();
   bugs.value = Array.from({ length: count }, () => {
     const id = ++seq;
     sim.set(id, {
       id,
-      x: MARGIN + Math.random() * (w - MARGIN * 2),
-      y: TOP_SAFE + Math.random() * Math.max(40, h - TOP_SAFE - MARGIN),
+      ...freeSpot(w, h),
       angle: Math.random() * Math.PI * 2,
       turn: 0,
       speed: 38 + Math.random() * 34,
@@ -127,8 +177,20 @@ const frame = (t) => {
         b.angle = steer(b.angle, Math.atan2(h / 2 - b.y, w / 2 - b.x), 5 * dt);
       }
 
-      b.x = Math.max(4, Math.min(w - 4, b.x + Math.cos(b.angle) * speed * dt));
-      b.y = Math.max(TOP_SAFE - 30, Math.min(h - 4, b.y + Math.sin(b.angle) * speed * dt));
+      const nx = Math.max(16, Math.min(w - 16, b.x + Math.cos(b.angle) * speed * dt));
+      const ny = Math.max(TOP_SAFE - 6, Math.min(h - 16, b.y + Math.sin(b.angle) * speed * dt));
+      if (!isBlocked(nx, ny)) {
+        b.x = nx;
+        b.y = ny;
+      } else if (!isBlocked(nx, b.y)) {
+        b.x = nx;
+        b.angle = -b.angle;
+      } else if (!isBlocked(b.x, ny)) {
+        b.y = ny;
+        b.angle = Math.PI - b.angle;
+      } else {
+        b.angle += Math.PI;
+      }
       place(b);
     }
   }
@@ -193,6 +255,7 @@ const onPointerMove = (e) => {
 const onVisibility = () => (document.hidden ? stop() : start());
 
 let io;
+let resizeIo;
 onMounted(() => {
   reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   spawn();
@@ -201,6 +264,10 @@ onMounted(() => {
     inView ? start() : stop();
   });
   io.observe(root.value);
+  resizeIo = new ResizeObserver(refreshBlocked);
+  resizeIo.observe(root.value);
+  root.value.parentElement.querySelectorAll("[data-bug-avoid]").forEach((node) => resizeIo.observe(node));
+  document.fonts?.ready.then(refreshBlocked);
   window.addEventListener("pointermove", onPointerMove, { passive: true });
   document.addEventListener("visibilitychange", onVisibility);
   start();
@@ -209,6 +276,7 @@ onMounted(() => {
 onBeforeUnmount(() => {
   stop();
   io?.disconnect();
+  resizeIo?.disconnect();
   window.removeEventListener("pointermove", onPointerMove);
   document.removeEventListener("visibilitychange", onVisibility);
 });

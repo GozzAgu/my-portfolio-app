@@ -1,10 +1,11 @@
 <template>
   <div>
     <div
-      class="pointer-events-none fixed bottom-6 left-4 z-[70] flex w-[min(20rem,calc(100vw-2rem))] flex-col gap-2 sm:left-6"
+      class="pointer-events-none fixed bottom-6 left-4 z-[70] w-[min(17rem,calc(100vw-6.5rem))] sm:left-6"
       aria-live="polite"
     >
-      <TransitionGroup
+      <Transition
+        mode="out-in"
         enter-active-class="transition duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
         enter-from-class="opacity-0 -translate-x-6 scale-95"
         enter-to-class="opacity-100 translate-x-0 scale-100"
@@ -13,10 +14,10 @@
         leave-to-class="opacity-0 -translate-x-4"
       >
         <button
-          v-for="toast in quest.toasts.value"
+          v-if="toast"
           :key="toast.id"
           type="button"
-          class="pointer-events-auto flex items-center gap-3 rounded-2xl border px-4 py-3 text-left shadow-xl backdrop-blur-xl border-black/5 bg-white/95 text-[#111318] dark:border-white/10 dark:bg-[#13161d]/95 dark:text-white"
+          class="pointer-events-auto flex w-full items-center gap-3 rounded-2xl border px-3 py-2.5 text-left shadow-xl backdrop-blur-xl border-black/5 bg-white/95 text-[#111318] dark:border-white/10 dark:bg-[#13161d]/95 dark:text-white"
           @click="quest.dismissToast(toast.id)"
         >
           <span
@@ -28,14 +29,14 @@
             <Icon :icon="toast.icon" class="h-5 w-5" />
           </span>
           <span class="min-w-0 flex-1">
-            <span class="block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#9ca3af] dark:text-white/40">
+            <span class="block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#5b6270] dark:text-white/65">
               {{ toast.kind === "level" ? "Level up!" : "Achievement unlocked" }}
             </span>
             <span class="block truncate text-sm font-semibold leading-snug">{{ toast.title }}</span>
           </span>
-          <span v-if="toast.xp" class="text-xs font-semibold tabular-nums text-teal-600">+{{ toast.xp }} XP</span>
+          <span v-if="toast.xp" class="text-xs font-semibold tabular-nums text-teal-700 dark:text-teal-300">+{{ toast.xp }} XP</span>
         </button>
-      </TransitionGroup>
+      </Transition>
     </div>
 
     <div class="pointer-events-none fixed inset-0 z-[75] overflow-hidden" aria-hidden="true">
@@ -60,11 +61,12 @@
 </template>
 
 <script setup>
-import { ref, watch } from "vue";
+import { computed, ref, watch } from "vue";
 import { Icon } from "@iconify/vue";
 import { useQuest } from "~/composables/useQuest";
 
 const quest = useQuest();
+const toast = computed(() => quest.toasts.value[0]);
 const confetti = ref([]);
 const COLORS = ["#14b8a6", "#2dd4bf", "#f59e0b", "#f472b6", "#60a5fa", "#a78bfa"];
 let seq = 0;

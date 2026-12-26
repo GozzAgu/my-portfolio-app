@@ -13,6 +13,7 @@
 
     <!-- Top nav -->
     <header class="fixed inset-x-0 top-0 z-50">
+      <div data-fx-bar class="scroll-bar" aria-hidden="true" />
       <div
         class="border-b backdrop-blur-xl transition-colors duration-500 border-black/5 bg-[#f5f6f8]/80 dark:border-white/10 dark:bg-[#0b0d12]/80"
       >
@@ -38,12 +39,12 @@
             </span>
           </button>
 
-          <div class="hidden items-center gap-8 text-sm md:flex">
+          <div class="hidden items-center gap-6 text-sm lg:flex xl:gap-8">
             <a
               v-for="link in navLinks"
               :key="link.href"
               :href="link.href"
-              class="nav-link font-medium transition-colors duration-300 text-[#111318]/55 hover:text-[#111318] dark:text-white/55 dark:hover:text-white"
+              class="nav-link font-medium transition-colors duration-300 text-[#111318]/55 hover:text-[#111318] dark:text-white/65 dark:hover:text-white"
             >
               {{ link.label }}
             </a>
@@ -55,7 +56,7 @@
             </ClientOnly>
             <button
               type="button"
-              class="hidden items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-colors duration-300 disabled:cursor-not-allowed disabled:opacity-50 md:inline-flex bg-[#111318] text-white hover:bg-[#111318]/90 dark:bg-white dark:text-[#0b0d12] dark:hover:bg-white/90"
+              class="hidden items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-colors duration-300 disabled:cursor-not-allowed disabled:opacity-50 lg:inline-flex bg-[#111318] text-white hover:bg-[#111318]/90 dark:bg-white dark:text-[#0b0d12] dark:hover:bg-white/90"
               :disabled="cvExporting"
               @click="exportCvToWord"
             >
@@ -72,16 +73,7 @@
             </button>
             <button
               type="button"
-              class="rounded-xl p-2.5 transition-colors duration-300 text-[#111318]/70 hover:bg-black/5 dark:text-white/70 dark:hover:bg-white/10"
-              aria-label="Toggle dark mode"
-              @click="toggleDarkMode"
-            >
-              <Icon icon="ph:moon" class="h-5 w-5 dark:hidden" />
-              <Icon icon="ph:sun" class="hidden h-5 w-5 dark:block" />
-            </button>
-            <button
-              type="button"
-              class="rounded-xl p-2.5 transition-colors duration-300 md:hidden [-webkit-tap-highlight-color:transparent] text-[#111318]/70 hover:bg-black/5 dark:text-white/70 dark:hover:bg-white/10"
+              class="rounded-xl p-2.5 transition-colors duration-300 lg:hidden [-webkit-tap-highlight-color:transparent] text-[#111318]/70 hover:bg-black/5 dark:text-white/70 dark:hover:bg-white/10"
               :aria-expanded="navOpen"
               aria-controls="mobile-nav-menu"
               :aria-label="navOpen ? 'Close menu' : 'Open menu'"
@@ -96,7 +88,7 @@
       <div
         id="mobile-nav-menu"
         v-show="navOpen"
-        class="border-b px-5 py-3 backdrop-blur-xl md:hidden border-black/5 bg-[#f5f6f8]/95 dark:border-white/10 dark:bg-[#0b0d12]/95"
+        class="border-b px-5 py-3 backdrop-blur-xl lg:hidden border-black/5 bg-[#f5f6f8]/95 dark:border-white/10 dark:bg-[#0b0d12]/95"
       >
         <div class="mx-auto flex max-w-6xl flex-col gap-1">
           <a
@@ -122,56 +114,59 @@
 
     <main class="relative z-10 flex-grow">
       <!-- Hero -->
+      <div data-fx="pin" class="hero-track">
       <section
         ref="heroSection"
-        class="hero relative flex min-h-[100svh] items-end px-5 pb-16 pt-32 sm:px-8 sm:pb-24 lg:items-center lg:pb-0"
+        class="hero glow-panel relative flex min-h-[100svh] items-center !rounded-t-none pb-36 pt-28 lg:pb-16 lg:pt-24"
         @pointermove="onHeroPointerMove"
       >
         <div class="hero-glow pointer-events-none absolute inset-0" aria-hidden="true" />
         <ClientOnly>
           <BugHunt
+            class="hero-bugs"
             ref="bugHunt"
             @spawn="onBugsSpawn"
             @squash="onBugSquash"
             @cleared="onBugsCleared"
           />
         </ClientOnly>
-        <div class="relative z-10 mx-auto grid w-full max-w-6xl gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-16">
-          <div class="hero-copy space-y-8">
-            <p
-              class="text-xs font-semibold uppercase tracking-[0.28em] text-teal-800 dark:text-teal-300/80"
-            >
-              Software Engineer
-            </p>
-            <h1
-              class="font-display text-[clamp(3.4rem,11vw,7.5rem)] font-bold leading-[1.15] tracking-[-0.04em] text-[#111318] dark:text-white"
-            >
-              Franklin<br />Agu
-            </h1>
-            <p
-              class="max-w-xl text-lg leading-[1.75] sm:text-xl text-[#3a3f4b] dark:text-white/60"
-            >
-              Web architecture and deployment. Six years across software engineering and technical support, resolving production issues in web apps, agentic services and serverless architectures.
-            </p>
-            <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+        <div class="relative z-10 mx-auto w-full max-w-6xl px-5 sm:px-8">
+          <h1 data-bug-avoid class="hero-title font-display mx-auto w-fit">
+            <span class="sr-only">Franklin Agu. </span>
+            <span class="hero-line hero-line-1">Explore my</span>
+            <span class="hero-line hero-line-2">Software Engineering</span>
+            <span class="hero-word">
+              <span class="sr-only">Portfolio</span>
+              <span class="hero-metal" aria-hidden="true">Portfoli</span><span class="hero-o" aria-hidden="true"><span class="hero-metal">o</span><span class="hero-medal"><Icon icon="ph:code-bold" /></span></span>
+            </span>
+          </h1>
+
+          <div class="mt-6 grid items-end justify-items-center gap-10 lg:mt-4 lg:grid-cols-[1fr_auto_1fr] lg:gap-8 xl:gap-14">
+            <HeroFolder class="lg:order-2" :images="folderImages" @open="scrollToSection('projects')" />
+
+            <div class="hero-copy w-full space-y-6 lg:order-1">
+              <p data-bug-avoid class="text-base leading-[1.7] text-[#3a3f4b] dark:text-white/85 sm:text-lg lg:text-base">
+                I'm Franklin Agu, a software engineer. Six years across software engineering and technical support, resolving production issues in web apps, agentic services and serverless architectures.
+              </p>
+            <div data-bug-avoid class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <button
                 type="button"
-                class="group inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold transition-all duration-300 bg-[#111318] text-white hover:bg-[#111318]/90 dark:bg-white dark:text-[#0b0d12] dark:hover:bg-white/90"
+                class="group inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3.5 text-sm font-semibold transition-all duration-300 bg-[#111318] text-white hover:bg-[#111318]/90 dark:bg-white dark:text-[#0b0d12] dark:hover:bg-white/90"
                 @click="scrollToSection('projects')"
               >
-                Explore my work
+                See my work
                 <Icon icon="ph:arrow-right" class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
               </button>
               <button
                 type="button"
-                class="inline-flex items-center justify-center gap-2 rounded-xl border px-6 py-3.5 text-sm font-semibold transition-all duration-300 border-black/10 text-[#111318] hover:bg-black/[0.03] dark:border-white/15 dark:text-white dark:hover:bg-white/5"
+                class="inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-3.5 text-sm font-semibold transition-all duration-300 border-black/10 text-[#111318] hover:bg-black/[0.03] dark:border-white/15 dark:text-white dark:hover:bg-white/5"
                 @click="scrollToSection('contact')"
               >
                 Get in touch
               </button>
             </div>
-            <div
-              class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-[#6b7280] dark:text-white/50"
+            <div data-bug-avoid
+              class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-[#5b6270] dark:text-white/80"
               aria-live="polite"
             >
               <span v-if="bugsRemaining !== null" class="inline-flex items-center gap-2">
@@ -189,176 +184,228 @@
               </span>
               <span class="hidden items-center gap-1.5 sm:inline-flex">
                 Press
-                <kbd class="kbd border-black/10 text-[#111318]/70 dark:border-white/15 dark:text-white/70">/</kbd>
+                <kbd class="kbd border-black/10 text-[#111318]/70 dark:border-white/15 dark:text-white/85">/</kbd>
                 for the terminal
               </span>
             </div>
-          </div>
-
-          <div class="hero-panel relative hidden lg:block">
-            <div
-              class="relative rounded-[2rem] border p-8 border-black/5 bg-white/70 dark:border-white/10 dark:bg-white/[0.03]"
-            >
-              <div class="space-y-8">
-                <div>
-                  <p class="text-xs font-semibold uppercase tracking-[0.22em] text-[#6b7280] dark:text-white/40">
-                    Based in
-                  </p>
-                  <p class="mt-2 font-display text-2xl font-semibold leading-[1.35] text-[#111318] dark:text-white">
-                    Derby, England, UK
-                  </p>
-                  <p class="mt-1 text-sm leading-[1.7] text-[#6b7280] dark:text-white/45">
-                    Happy to cover weekend and holiday on-call rotations
-                  </p>
-                </div>
-                <div class="h-px w-full bg-black/5 dark:bg-white/10" />
-                <div>
-                  <p class="text-xs font-semibold uppercase tracking-[0.22em] text-[#6b7280] dark:text-white/40">
-                    Focus
-                  </p>
-                  <p class="mt-2 text-base leading-[1.75] text-[#3a3f4b] dark:text-white/70">
-                    Production troubleshooting · Vercel · Nuxt.js · TypeScript
-                  </p>
-                </div>
-                <div class="h-px w-full bg-black/5 dark:bg-white/10" />
-                <button
-                  type="button"
-                  class="inline-flex items-center gap-2 text-sm font-semibold transition-colors duration-300 text-teal-800 hover:text-teal-950 dark:text-teal-300 dark:hover:text-teal-200"
-                  :disabled="cvExporting"
-                  @click="exportCvToWord"
-                >
-                  <Icon icon="ph:download-simple" class="h-4 w-4" />
-                  {{ cvExporting ? "Preparing CV…" : "Download CV (Word)" }}
-                </button>
-              </div>
             </div>
+
+            <dl data-bug-avoid class="hero-panel hidden w-full space-y-5 lg:order-3 lg:block xl:pl-6">
+              <div>
+                <dt class="text-xs font-semibold uppercase tracking-[0.22em] text-[#5b6270] dark:text-white/80">Based in</dt>
+                <dd class="mt-1.5 font-display text-lg font-semibold text-[#111318] dark:text-white">Derby, England, UK</dd>
+                <dd class="mt-1 text-sm leading-relaxed text-[#5b6270] dark:text-white/80">Happy to cover weekend and holiday on-call rotations</dd>
+              </div>
+              <div class="border-t border-black/10 pt-5 dark:border-white/10">
+                <dt class="text-xs font-semibold uppercase tracking-[0.22em] text-[#5b6270] dark:text-white/80">Focus</dt>
+                <dd class="mt-1.5 text-sm leading-relaxed text-[#3a3f4b] dark:text-white/85">Production troubleshooting · Vercel · Nuxt.js · TypeScript</dd>
+              </div>
+            </dl>
           </div>
         </div>
       </section>
+      </div>
 
       <!-- About -->
-      <section id="about" class="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32">
-        <div class="mb-14 max-w-2xl space-y-4" data-reveal>
-          <p class="section-kicker">01 · About</p>
+      <section id="about" class="mx-auto max-w-6xl px-5 py-20 scroll-mt-4 sm:scroll-mt-0 sm:px-8 sm:py-32">
+        <h2 class="section-kicker" data-reveal>01 · About</h2>
+        <p
+          data-fx="enter"
+          class="mt-6 max-w-4xl font-display text-[1.7rem] font-medium !leading-[1.3] text-white sm:text-4xl lg:text-[2.75rem]"
+          :style="{ '--n': statement.length }"
+        >
+          <template v-for="(word, index) in statement" :key="index"><span class="word" :style="{ '--i': index }">{{ word }}</span>{{ " " }}</template>
+        </p>
+
+        <dl class="mt-14 border-b border-white/10 sm:mt-20">
+          <div
+            v-for="(group, index) in skillGroups"
+            :key="group.title"
+            class="grid gap-3 border-t border-white/10 py-5 sm:grid-cols-[220px_1fr] sm:items-center sm:gap-10"
+            :style="{ '--reveal-delay': `${index * 60}ms` }"
+            data-reveal
+          >
+            <dt class="text-sm text-white/65">{{ group.title }}</dt>
+            <dd class="flex flex-wrap gap-2">
+              <span
+                v-for="skill in splitSkills(group.items)"
+                :key="skill"
+                class="rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-sm leading-snug text-white/90"
+              >
+                {{ skill }}
+              </span>
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- Projects -->
+      <section id="projects" class="mx-auto max-w-6xl px-5 py-16 scroll-mt-8 sm:scroll-mt-0 sm:px-8 sm:py-24">
+        <div class="mb-10 sm:mb-12 max-w-2xl space-y-4" data-reveal>
+          <p class="section-kicker">02 · Projects</p>
           <h2 class="font-display text-4xl font-bold leading-[1.2] tracking-tight pb-[0.1em] sm:text-5xl text-[#111318] dark:text-white">
-            About me
+            Selected work
           </h2>
-          <p class="text-lg text-[#6b7280] dark:text-white/55">
-            The journey, the stack, and what I care about.
+          <p class="text-lg text-[#5b6270] dark:text-white/65">
+            Things I've designed, built, and shipped.
           </p>
         </div>
 
-        <div class="grid gap-14 lg:grid-cols-[1.2fr_0.8fr] lg:gap-20">
-          <div class="space-y-5 text-base leading-relaxed sm:text-lg text-[#3a3f4b] dark:text-white/70" data-reveal>
-            <p>
-              Software Engineer with
-              <span class="font-semibold text-[#111318] dark:text-white">six years across software engineering and technical support</span>.
-              I resolve production issues in web apps, agentic services and serverless architectures.
-            </p>
-            <p>
-              I deploy on
-              <span class="font-semibold text-[#111318] dark:text-white">Vercel with Nuxt.js and TypeScript</span>,
-              and trace problems through HTTP requests, auth headers, SQL and SSR hydration edge cases.
-            </p>
-            <p>
-              I explain complex systems clearly, work closely with Product Engineering to drive permanent fixes, and am happy to cover weekend and holiday on-call rotations.
-            </p>
-            <p>
-              Holds an
-              <span class="font-semibold text-[#111318] dark:text-white">MSc in Cybersecurity (Distinction, University of Derby)</span>.
-            </p>
-          </div>
-
-          <div class="space-y-8">
-            <div
-              v-for="(group, index) in skillGroups"
-              :key="group.title"
-              class="skill-row group border-t pt-5 border-black/5 dark:border-white/10"
-              :style="{ '--reveal-delay': `${index * 70}ms` }"
-              data-reveal
-            >
-              <h3 class="flex items-center gap-2 font-display text-sm font-semibold leading-snug tracking-tight pb-[0.06em] text-[#111318] dark:text-white">
-                <span class="skill-dot h-1.5 w-1.5 rounded-full bg-teal-500" />
-                {{ group.title }}
-              </h3>
-              <p class="mt-2 text-sm leading-relaxed text-[#6b7280] dark:text-white/50">
-                {{ group.items }}
-              </p>
+        <div data-fx="enter" class="swing-stage mb-12 sm:mb-16">
+        <article
+          class="swing overflow-hidden rounded-[2rem] border border-black/5 bg-white/70 dark:border-white/10 dark:bg-white/[0.03]"
+        >
+          <a
+            :href="storvv.url"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group block overflow-hidden border-b border-black/5 dark:border-white/10"
+            @click="quest.unlock('project')"
+          >
+            <img
+              :src="storvv.image"
+              :alt="storvv.imageAlt"
+              width="2160"
+              height="1215"
+              loading="lazy"
+              decoding="async"
+              class="block aspect-video h-auto w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.015]"
+            />
+          </a>
+          <div class="p-6 sm:p-10 lg:p-12">
+            <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+              <div class="max-w-2xl">
+                <p class="text-sm font-medium text-teal-800 dark:text-teal-300">Featured · Founder and engineer</p>
+                <h3 class="mt-2 font-display text-3xl font-bold leading-[1.15] tracking-tight text-[#111318] dark:text-white sm:text-4xl">
+                  {{ storvv.name }}
+                </h3>
+                <p class="mt-3 text-base leading-relaxed text-[#3a3f4b] dark:text-white/70 sm:text-lg">
+                  {{ storvv.summary }}
+                </p>
+              </div>
+              <a
+                :href="storvv.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#111318] px-6 py-3.5 text-sm font-semibold text-white transition-colors duration-300 hover:bg-[#111318]/90 dark:bg-white dark:text-[#0b0d12] dark:hover:bg-white/90"
+                @click="quest.unlock('project')"
+              >
+                Visit {{ storvv.host }}
+                <Icon icon="ph:arrow-up-right" class="h-4 w-4" />
+              </a>
             </div>
+            <dl class="mt-8 grid gap-6 border-t border-black/5 pt-8 dark:border-white/10 md:grid-cols-3 md:gap-10">
+              <div v-for="part in storvv.story" :key="part.title">
+                <dt class="font-display text-base font-semibold text-[#111318] dark:text-white">{{ part.title }}</dt>
+                <dd class="mt-2 text-sm leading-relaxed text-[#5b6270] dark:text-white/65">{{ part.text }}</dd>
+              </div>
+            </dl>
           </div>
+        </article>
+        </div>
+
+      </section>
+
+      <section aria-label="More projects" class="-mt-16 pb-16 sm:-mt-24 sm:pb-24">
+        <div data-fx="pin" class="rail-track" :style="{ '--cards': projects.length }">
+        <div class="rail-stage mx-auto max-w-6xl">
+        <p class="rail-title font-display" aria-hidden="true">More work</p>
+        <div ref="projectRail"
+          @focusin="onRailFocus"
+          class="project-rail flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 scroll-px-5 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-8 lg:grid-cols-3">
+          <a
+            v-for="(project, index) in projects"
+            :key="project.name"
+            :href="project.url"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="tilt-card group relative flex w-[82%] shrink-0 snap-start flex-col rounded-2xl border p-5 sm:w-auto border-black/5 bg-white/60 hover:border-black/10 hover:bg-white dark:border-white/10 dark:bg-white/[0.02] dark:hover:border-white/20 dark:hover:bg-white/[0.04]"
+            :style="{ '--reveal-delay': `${(index % 3) * 80}ms` }"
+            data-reveal
+            @pointermove="onCardMove"
+            @pointerleave="onCardLeave"
+            @click="quest.unlock('project')"
+          >
+            <img
+              :src="project.image"
+              :alt="`Screenshot of the ${project.name} website`"
+              width="1440"
+              height="810"
+              loading="lazy"
+              decoding="async"
+              class="mb-5 aspect-video h-auto w-full rounded-xl border border-black/5 object-cover object-top dark:border-white/10"
+            />
+            <div class="mb-3 flex items-start justify-between gap-4">
+              <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#5b6270] dark:text-white/65">
+                {{ project.tag }}
+              </p>
+              <Icon
+                icon="ph:arrow-up-right"
+                class="h-5 w-5 shrink-0 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 text-black/25 group-hover:text-[#111318] dark:text-white/65 dark:group-hover:text-white"
+              />
+            </div>
+            <h3 class="font-display text-xl font-semibold leading-snug tracking-tight pb-[0.08em] text-[#111318] dark:text-white">
+              {{ project.name }}
+            </h3>
+            <p class="mt-3 flex-grow text-sm leading-relaxed text-[#5b6270] dark:text-white/65">
+              {{ project.description }}
+            </p>
+            <p class="mt-6 text-xs text-[#5b6270] dark:text-white/65">
+              {{ project.host }}
+            </p>
+          </a>
+        </div>
+        <div class="rail-line" aria-hidden="true" />
+        </div>
         </div>
       </section>
 
       <!-- Experience -->
-      <section id="experience" class="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32">
-        <div class="mb-14 max-w-2xl space-y-4" data-reveal>
-          <p class="section-kicker">02 · Experience</p>
-          <h2 class="font-display text-4xl font-bold leading-[1.2] tracking-tight pb-[0.1em] sm:text-5xl text-[#111318] dark:text-white">
-            Where I've worked
-          </h2>
-          <p class="text-lg text-[#6b7280] dark:text-white/55">
-            My professional journey so far.
-          </p>
-        </div>
+      <section id="experience" data-fx="panel" class="glow-panel panel-open relative scroll-mt-4 sm:scroll-mt-0">
+        <div class="mx-auto max-w-6xl px-5 pb-48 pt-20 sm:px-8 sm:pb-64 sm:pt-32">
+          <div data-reveal>
+            <p class="section-kicker">03 · Experience</p>
+            <h2 class="mt-6 font-display text-[1.7rem] font-medium !leading-[1.3] text-white sm:text-4xl lg:text-[2.75rem]">
+              Where I've worked
+            </h2>
+          </div>
 
-        <div class="space-y-0">
-          <article
-            v-for="tab in experienceTabs"
-            :key="tab.label"
-            class="border-t py-10 first:border-t-0 first:pt-0 border-black/5 dark:border-white/10"
-            data-reveal
-          >
-            <div class="mb-6 flex flex-col gap-2 sm:mb-8 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-              <h3 class="font-display text-xl font-semibold leading-snug tracking-tight pb-[0.08em] sm:text-2xl text-[#111318] dark:text-white">
-                {{ tab.label }}
-              </h3>
-              <p class="shrink-0 text-sm tabular-nums text-[#6b7280] dark:text-white/45">
-                <span v-if="!tab.completed" class="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-teal-500 align-middle" />
-                {{ tab.date }}
-              </p>
-            </div>
-            <div class="space-y-5">
-              <div
-                v-for="item in tab.timeline"
-                :key="item.title"
-                class="grid gap-2 sm:grid-cols-[220px_1fr] sm:gap-10"
-              >
-                <h4 class="text-sm font-semibold text-[#111318] dark:text-white">
-                  {{ item.title }}
-                </h4>
-                <p class="text-sm leading-relaxed text-[#6b7280] dark:text-white/55">
+          <div class="mt-10 border-b border-white/10 sm:mt-14">
+            <details
+              v-for="(job, index) in experienceTabs"
+              :key="job.label"
+              class="job group border-t border-white/10"
+              :open="index === 0"
+              data-reveal
+            >
+              <summary class="grid cursor-pointer grid-cols-[1fr_auto] items-center gap-x-6 gap-y-1.5 py-6 sm:grid-cols-[220px_1fr_auto] sm:gap-x-10 sm:py-7">
+                <span class="col-start-1 row-start-1 text-sm tabular-nums text-white/65">{{ job.date.replace(" - ", " – ") }}</span>
+                <span class="col-start-1 row-start-2 sm:col-start-2 sm:row-start-1">
+                  <h3 class="font-display text-xl font-medium text-white sm:text-2xl">{{ job.role }}</h3>
+                  <span class="mt-0.5 block text-sm text-white/65">{{ job.company }}</span>
+                </span>
+                <Icon
+                  icon="ph:plus"
+                  class="col-start-2 row-span-2 row-start-1 h-5 w-5 text-white/65 transition-transform duration-300 group-open:rotate-45 group-hover:text-white sm:col-start-3 sm:row-span-1"
+                />
+              </summary>
+              <ul class="max-w-2xl list-outside list-disc space-y-3 pb-8 pl-5 marker:text-white/45 sm:ml-[260px]">
+                <li
+                  v-for="item in job.timeline"
+                  :key="item.title"
+                  class="text-[0.95rem] leading-relaxed text-white/75"
+                >
                   {{ item.description }}
-                </p>
-              </div>
-            </div>
-          </article>
+                </li>
+              </ul>
+            </details>
+          </div>
         </div>
-      </section>
-
-      <!-- Highlight -->
-      <section class="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32">
-        <div class="mb-10 space-y-4" data-reveal>
-          <p class="section-kicker">03 · Highlight</p>
-          <h2 class="font-display text-4xl font-bold leading-[1.2] tracking-tight pb-[0.1em] sm:text-5xl text-[#111318] dark:text-white">
-            Key technical project
-          </h2>
-        </div>
-        <blockquote
-          class="max-w-4xl border-l-2 pl-6 sm:pl-10 border-teal-700 dark:border-teal-400/60"
-          data-reveal
-        >
-          <p class="font-display text-2xl font-semibold leading-[1.25] tracking-tight pb-[0.1em] sm:text-4xl text-[#111318] dark:text-white">
-            Storvv: cloud inventory platform deployed on Vercel.
-          </p>
-          <p class="mt-5 max-w-3xl text-base leading-relaxed sm:text-lg text-[#6b7280] dark:text-white/55">
-            Founded and built a multi-tenant SaaS app for real-time inventory using Vue 3, Nuxt and TypeScript, running continuous deployment on Vercel with edge routing, custom domains and automated logging.
-          </p>
-        </blockquote>
       </section>
 
       <!-- Education -->
-      <section class="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32">
-        <div class="mb-14 space-y-4" data-reveal>
+      <section class="mx-auto max-w-6xl px-5 py-16 scroll-mt-8 sm:scroll-mt-0 sm:px-8 sm:py-24">
+        <div class="mb-10 sm:mb-12 space-y-4" data-reveal>
           <p class="section-kicker">04 · Education</p>
           <h2 class="font-display text-4xl font-bold leading-[1.2] tracking-tight pb-[0.1em] sm:text-5xl text-[#111318] dark:text-white">
             Education
@@ -371,71 +418,23 @@
             class="py-8 md:pr-10 border-black/5 dark:border-white/10"
             :class="index === 0 ? 'md:border-r md:pr-12' : 'md:pl-12'"
           >
-            <p class="text-sm tabular-nums text-[#6b7280] dark:text-white/40">{{ edu.year }}</p>
+            <p class="text-sm tabular-nums text-[#5b6270] dark:text-white/65">{{ edu.year }}</p>
             <h3 class="font-display mt-3 text-xl font-semibold leading-snug tracking-tight pb-[0.08em] sm:text-2xl text-[#111318] dark:text-white">
               {{ edu.degree }}
             </h3>
-            <p class="mt-2 text-sm text-[#6b7280] dark:text-white/50">{{ edu.school }}</p>
+            <p class="mt-2 text-sm text-[#5b6270] dark:text-white/65">{{ edu.school }}</p>
           </div>
         </div>
       </section>
 
-      <!-- Projects -->
-      <section id="projects" class="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32">
-        <div class="mb-14 max-w-2xl space-y-4" data-reveal>
-          <p class="section-kicker">05 · Projects</p>
-          <h2 class="font-display text-4xl font-bold leading-[1.2] tracking-tight pb-[0.1em] sm:text-5xl text-[#111318] dark:text-white">
-            Selected work
-          </h2>
-          <p class="text-lg text-[#6b7280] dark:text-white/55">
-            Things I've designed, built, and shipped.
-          </p>
-        </div>
-
-        <div class="grid gap-4 sm:grid-cols-2">
-          <a
-            v-for="(project, index) in projects"
-            :key="project.name"
-            :href="project.url"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="tilt-card group relative flex flex-col rounded-2xl border p-6 sm:p-7 border-black/5 bg-white/60 hover:border-black/10 hover:bg-white dark:border-white/10 dark:bg-white/[0.02] dark:hover:border-white/20 dark:hover:bg-white/[0.04]"
-            :style="{ '--reveal-delay': `${(index % 2) * 90}ms` }"
-            data-reveal
-            @pointermove="onCardMove"
-            @pointerleave="onCardLeave"
-            @click="quest.unlock('project')"
-          >
-            <div class="mb-8 flex items-start justify-between gap-4">
-              <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#6b7280] dark:text-white/40">
-                {{ project.tag }}
-              </p>
-              <Icon
-                icon="ph:arrow-up-right"
-                class="h-5 w-5 shrink-0 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 text-black/25 group-hover:text-[#111318] dark:text-white/30 dark:group-hover:text-white"
-              />
-            </div>
-            <h3 class="font-display text-xl font-semibold leading-snug tracking-tight pb-[0.08em] text-[#111318] dark:text-white">
-              {{ project.name }}
-            </h3>
-            <p class="mt-3 flex-grow text-sm leading-relaxed text-[#6b7280] dark:text-white/50">
-              {{ project.description }}
-            </p>
-            <p class="mt-6 text-xs text-[#9ca3af] dark:text-white/30">
-              {{ project.host }}
-            </p>
-          </a>
-        </div>
-      </section>
-
       <!-- Arcade -->
-      <section id="arcade" class="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32">
-        <div class="mb-14 max-w-2xl space-y-4" data-reveal>
-          <p class="section-kicker">06 · Arcade</p>
+      <section id="arcade" class="mx-auto max-w-6xl px-5 py-16 scroll-mt-8 sm:scroll-mt-0 sm:px-8 sm:py-24">
+        <div class="mb-10 sm:mb-12 max-w-2xl space-y-4" data-reveal>
+          <p class="section-kicker">05 · Arcade</p>
           <h2 class="font-display text-4xl font-bold leading-[1.2] tracking-tight pb-[0.1em] sm:text-5xl text-[#111318] dark:text-white">
             Take a break
           </h2>
-          <p class="text-lg text-[#6b7280] dark:text-white/55">
+          <p class="text-lg text-[#5b6270] dark:text-white/65">
             A few mini games I built into this site. Every one earns XP.
           </p>
         </div>
@@ -460,11 +459,11 @@
             <span class="font-display text-xl font-semibold leading-snug tracking-tight pb-[0.08em] text-[#111318] dark:text-white">
               {{ game.title }}
             </span>
-            <span class="mt-2 flex-grow text-sm leading-relaxed text-[#6b7280] dark:text-white/50">
+            <span class="mt-2 flex-grow text-sm leading-relaxed text-[#5b6270] dark:text-white/65">
               {{ game.description }}
             </span>
             <span class="mt-6 flex items-center justify-between gap-3 text-xs">
-              <span class="tabular-nums text-[#9ca3af] dark:text-white/35">{{ game.stat }}</span>
+              <span class="tabular-nums text-[#5b6270] dark:text-white/65">{{ game.stat }}</span>
               <span class="inline-flex items-center gap-1 font-semibold text-teal-800 dark:text-teal-300">
                 {{ game.action }}
                 <Icon icon="ph:arrow-right-bold" class="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
@@ -475,16 +474,17 @@
       </section>
 
       <!-- Contact -->
-      <section id="contact" class="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32">
-        <div class="mb-14 space-y-4" data-reveal>
-          <p class="section-kicker">07 · Contact</p>
+      <section id="contact" data-fx="panel" class="glow-panel panel-open relative scroll-mt-8 sm:scroll-mt-0">
+        <div class="mx-auto max-w-6xl px-5 pt-16 sm:px-8 sm:pt-24 pb-28 sm:pb-36">
+        <div class="mb-10 sm:mb-12 space-y-4" data-reveal>
+          <p class="section-kicker">06 · Contact</p>
           <h2 class="font-display text-4xl font-bold leading-[1.2] tracking-tight pb-[0.1em] sm:text-5xl text-[#111318] dark:text-white">
             Get in touch
           </h2>
         </div>
 
         <div
-          class="rounded-[2rem] border border-black/5 bg-white/70 dark:border-white/10 dark:bg-white/[0.02]"
+          class="overflow-hidden rounded-[2rem] border border-black/5 bg-white/70 backdrop-blur-xl dark:border-white/15 dark:bg-[#0b0d12]/55"
           data-reveal
         >
           <div class="grid lg:grid-cols-5">
@@ -496,7 +496,7 @@
                 <h3 class="font-display text-4xl font-bold leading-[1.2] tracking-tight pb-[0.12em] sm:text-5xl text-[#111318] dark:text-white">
                   Let's build<br />something together.
                 </h3>
-                <p class="max-w-xl text-lg leading-relaxed text-[#6b7280] dark:text-white/55">
+                <p class="max-w-xl text-lg leading-relaxed text-[#5b6270] dark:text-white/65">
                   Software engineering, production troubleshooting, and web architecture and deployment. I'd love to hear about it.
                 </p>
               </div>
@@ -509,7 +509,7 @@
                   Say hello
                   <Icon icon="ph:arrow-right" class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </a>
-                <span class="text-sm text-[#6b7280] dark:text-white/40">
+                <span class="text-sm text-[#5b6270] dark:text-white/65">
                   Usually replies within a day
                 </span>
               </div>
@@ -529,7 +529,7 @@
                   @click="item.href.startsWith('mailto') && quest.unlock('hello')"
                 >
                   <div class="min-w-0 flex-1">
-                    <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#9ca3af] dark:text-white/35">
+                    <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#5b6270] dark:text-white/65">
                       {{ item.label }}
                     </p>
                     <p class="mt-1 truncate text-sm font-medium text-[#111318] dark:text-white/85">
@@ -539,12 +539,12 @@
                   <Icon
                     v-if="item.external || item.href.startsWith('mailto') || item.href.startsWith('tel')"
                     icon="ph:arrow-up-right"
-                    class="h-4 w-4 shrink-0 opacity-0 transition-all duration-300 group-hover:opacity-100 text-[#6b7280] dark:text-white/50"
+                    class="h-4 w-4 shrink-0 opacity-0 transition-all duration-300 group-hover:opacity-100 text-[#5b6270] dark:text-white/65"
                   />
                 </a>
                 <div class="flex items-center gap-4 rounded-xl px-3 py-3.5">
                   <div class="min-w-0 flex-1">
-                    <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#9ca3af] dark:text-white/35">
+                    <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#5b6270] dark:text-white/65">
                       Location
                     </p>
                     <p class="mt-1 text-sm font-medium text-[#111318] dark:text-white/85">
@@ -555,6 +555,7 @@
               </div>
             </div>
           </div>
+        </div>
         </div>
       </section>
     </main>
@@ -574,38 +575,38 @@
                 Franklin Agu
               </span>
             </div>
-            <p class="text-sm leading-relaxed text-[#6b7280] dark:text-white/45">
+            <p class="text-sm leading-relaxed text-[#5b6270] dark:text-white/65">
               Software Engineer · web architecture and deployment.
             </p>
           </div>
 
           <div class="flex flex-wrap gap-14">
             <div class="space-y-4">
-              <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#9ca3af] dark:text-white/35">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#5b6270] dark:text-white/65">
                 Explore
               </p>
               <div class="flex flex-col gap-2.5 text-sm">
-                <a href="#about" class="footer-link text-[#6b7280] hover:text-[#111318] dark:text-white/55 dark:hover:text-white">About</a>
-                <a href="#projects" class="footer-link text-[#6b7280] hover:text-[#111318] dark:text-white/55 dark:hover:text-white">Projects</a>
-                <a href="#arcade" class="footer-link text-[#6b7280] hover:text-[#111318] dark:text-white/55 dark:hover:text-white">Arcade</a>
-                <a href="#contact" class="footer-link text-[#6b7280] hover:text-[#111318] dark:text-white/55 dark:hover:text-white">Contact</a>
+                <a href="#about" class="footer-link text-[#5b6270] hover:text-[#111318] dark:text-white/65 dark:hover:text-white">About</a>
+                <a href="#projects" class="footer-link text-[#5b6270] hover:text-[#111318] dark:text-white/65 dark:hover:text-white">Projects</a>
+                <a href="#arcade" class="footer-link text-[#5b6270] hover:text-[#111318] dark:text-white/65 dark:hover:text-white">Arcade</a>
+                <a href="#contact" class="footer-link text-[#5b6270] hover:text-[#111318] dark:text-white/65 dark:hover:text-white">Contact</a>
               </div>
             </div>
             <div class="space-y-4">
-              <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#9ca3af] dark:text-white/35">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#5b6270] dark:text-white/65">
                 Connect
               </p>
               <div class="flex flex-col gap-2.5 text-sm">
-                <a href="mailto:Gozieagu1@gmail.com" class="footer-link text-[#6b7280] hover:text-[#111318] dark:text-white/55 dark:hover:text-white">Email</a>
-                <a href="https://www.linkedin.com/in/franklin-agu-85019b209/" target="_blank" rel="noopener noreferrer" class="footer-link text-[#6b7280] hover:text-[#111318] dark:text-white/55 dark:hover:text-white">LinkedIn</a>
-                <a href="https://github.com/GozzAgu" target="_blank" rel="noopener noreferrer" class="footer-link text-[#6b7280] hover:text-[#111318] dark:text-white/55 dark:hover:text-white">GitHub</a>
+                <a href="mailto:Gozieagu1@gmail.com" class="footer-link text-[#5b6270] hover:text-[#111318] dark:text-white/65 dark:hover:text-white">Email</a>
+                <a href="https://www.linkedin.com/in/franklin-agu-85019b209/" target="_blank" rel="noopener noreferrer" class="footer-link text-[#5b6270] hover:text-[#111318] dark:text-white/65 dark:hover:text-white">LinkedIn</a>
+                <a href="https://github.com/GozzAgu" target="_blank" rel="noopener noreferrer" class="footer-link text-[#5b6270] hover:text-[#111318] dark:text-white/65 dark:hover:text-white">GitHub</a>
               </div>
             </div>
           </div>
         </div>
 
         <div
-          class="mt-12 flex flex-col items-start justify-between gap-3 border-t pt-6 text-xs sm:flex-row sm:items-center border-black/5 text-[#9ca3af] dark:border-white/10 dark:text-white/30"
+          class="mt-12 flex flex-col items-start justify-between gap-3 border-t pt-6 text-xs sm:flex-row sm:items-center border-black/5 text-[#5b6270] dark:border-white/10 dark:text-white/65"
         >
           <p>© {{ new Date().getFullYear() }} Franklin Agu. All rights reserved.</p>
           <p>Built with Nuxt.js & Tailwind CSS</p>
@@ -641,7 +642,7 @@
         subtitle="Route data packets. Don't crash the server."
         @update:model-value="activeGame = null"
       >
-        <PacketSnake :dark="isDarkMode" />
+        <PacketSnake dark />
       </ArcadeModal>
       <ArcadeModal
         :model-value="activeGame === 'memory'"
@@ -661,6 +662,8 @@ import { ref, computed, onMounted, onBeforeUnmount, nextTick } from "vue";
 import { Icon } from "@iconify/vue";
 import { downloadCvDocx } from "~/utils/generateCvDocx";
 import { useQuest } from "~/composables/useQuest";
+import { useScrollFx } from "~/composables/useScrollFx";
+import HeroFolder from "~/components/HeroFolder.vue";
 import BugHunt from "~/components/BugHunt.vue";
 import QuestBadge from "~/components/QuestBadge.vue";
 import QuestOverlay from "~/components/QuestOverlay.vue";
@@ -670,8 +673,6 @@ import MatrixRain from "~/components/MatrixRain.vue";
 import PacketSnake from "~/components/games/PacketSnake.vue";
 import StackMemory from "~/components/games/StackMemory.vue";
 
-const colorMode = useColorMode();
-const isDarkMode = computed(() => colorMode.value === "dark");
 const cvExporting = ref(false);
 const showScrollToTop = ref(false);
 const navOpen = ref(false);
@@ -680,15 +681,18 @@ const terminalOpen = ref(false);
 const bugsRemaining = ref(null);
 const bugHunt = ref(null);
 const heroSection = ref(null);
+const projectRail = ref(null);
 const activeGame = ref(null);
 const matrixOpen = ref(false);
 const logoSpinning = ref(false);
 
 const quest = useQuest();
+useScrollFx();
 
 const navLinks = [
   { label: "About", href: "#about" },
   { label: "Projects", href: "#projects" },
+  { label: "Experience", href: "#experience" },
   { label: "Arcade", href: "#arcade" },
   { label: "Contact", href: "#contact" },
 ];
@@ -696,7 +700,7 @@ const navLinks = [
 const skillGroups = [
   {
     title: "Platforms",
-    items: "Vercel (Preview Deployments, Edge Functions), v0, serverless, agentic services",
+    items: "Vercel (Preview Deployments, Edge Functions), v0, Serverless, Agentic services",
   },
   {
     title: "Frameworks",
@@ -704,17 +708,23 @@ const skillGroups = [
   },
   {
     title: "Support",
-    items: "Root cause analysis, incident triage, deployment troubleshooting, Zendesk, ClickUp",
+    items: "Root cause analysis, Incident triage, Deployment troubleshooting, Zendesk, ClickUp",
   },
   {
     title: "Data and APIs",
-    items: "SQL, REST APIs, JSON, webhooks, Firebase, Docker, Git, Postman, Chrome DevTools",
+    items: "SQL, REST APIs, JSON, Webhooks, Firebase, Docker, Git, Postman, Chrome DevTools",
   },
   {
     title: "Documentation",
-    items: "Technical writing, runbooks, knowledge bases, developer education",
+    items: "Technical writing, Runbooks, Knowledge bases, Developer education",
   },
 ];
+
+const statement =
+  "I trace problems through HTTP requests, auth headers, SQL and SSR hydration, then work with Product Engineering to fix them for good.".split(" ");
+
+// Splits on commas, except those inside brackets
+const splitSkills = (items) => items.split(/,\s*(?![^(]*\))/);
 
 const education = [
   {
@@ -753,16 +763,6 @@ const contactItems = [
     href: "tel:+447551116916",
   },
 ];
-
-const toggleDarkMode = () => {
-  const html = document.documentElement;
-  html.classList.add("theme-switching");
-  colorMode.preference = isDarkMode.value ? "light" : "dark";
-  nextTick(() => {
-    requestAnimationFrame(() => requestAnimationFrame(() => html.classList.remove("theme-switching")));
-  });
-  quest.unlock("theme");
-};
 
 const openTerminal = () => {
   navOpen.value = false;
@@ -917,6 +917,19 @@ const onCardLeave = (e) => {
   e.currentTarget.style.setProperty("--ry", "0deg");
 };
 
+/** Tabbing to a card that is off to the side scrolls the page until the card is in view. */
+const onRailFocus = (e) => {
+  const rail = projectRail.value;
+  const track = rail?.closest(".rail-track");
+  const card = e.target.closest("a");
+  const travel = track ? track.offsetHeight - window.innerHeight : 0;
+  if (!card || travel < 80 || getComputedStyle(rail.parentElement).position !== "sticky") return;
+  if (!card.matches(":focus-visible")) return;
+  const index = [...rail.children].indexOf(card);
+  const top = track.getBoundingClientRect().top + window.scrollY;
+  window.scrollTo({ top: top + (travel * index) / (rail.children.length - 1), behavior: "smooth" });
+};
+
 const openExternal = (url) => window.open(url, "_blank", "noopener,noreferrer");
 
 const goTo = (id, label) => {
@@ -973,14 +986,6 @@ const terminalCommands = {
     run: () => {
       openExternal("https://www.linkedin.com/in/franklin-agu-85019b209/");
       return "Opening LinkedIn…";
-    },
-  },
-  theme: {
-    description: "Toggle light / dark mode",
-    run: () => {
-      const next = isDarkMode.value ? "light" : "dark";
-      toggleDarkMode();
-      return `Switched to ${next} mode.`;
     },
   },
   bugs: {
@@ -1149,7 +1154,7 @@ const handleScroll = () => {
 };
 
 const handleLayoutResize = () => {
-  if (typeof window !== "undefined" && window.innerWidth >= 768) {
+  if (typeof window !== "undefined" && window.innerWidth >= 1024) {
     navOpen.value = false;
   }
   handleScroll();
@@ -1158,6 +1163,8 @@ const handleLayoutResize = () => {
 const experienceTabs = [
   {
     label: "Support Engineer - Concentrix, England, UK",
+    role: "Support Engineer",
+    company: "Concentrix · England, UK",
     date: "March 2026 - Present",
     completed: false,
     timeline: [
@@ -1190,6 +1197,8 @@ const experienceTabs = [
   },
   {
     label: "Support Engineer (Part Time) - EE (BT Group), England, UK",
+    role: "Support Engineer",
+    company: "EE (BT Group) · England, UK · Part time",
     date: "April 2025 - March 2026",
     completed: true,
     timeline: [
@@ -1212,6 +1221,8 @@ const experienceTabs = [
   },
   {
     label: "Software Engineer (Web and APIs) - CypherCrescent Ltd, Remote",
+    role: "Software Engineer",
+    company: "CypherCrescent Ltd · Remote · Web and APIs",
     date: "2020 - 2025",
     completed: true,
     timeline: [
@@ -1239,6 +1250,8 @@ const experienceTabs = [
   },
   {
     label: "Software Engineer (Web and APIs) - Famous Parking (Remote, USA)",
+    role: "Software Engineer",
+    company: "Famous Parking · Remote, USA · Web and APIs",
     date: "2023 - 2024",
     completed: true,
     timeline: [
@@ -1266,18 +1279,34 @@ const experienceTabs = [
   },
 ];
 
+const storvv = {
+  name: "Storvv",
+  summary:
+    "A point of sale and inventory platform that lets shops run stock, sales and customer debts from one screen.",
+  image: "/projects/storvv.webp",
+  imageAlt: "Storvv homepage with a preview of the shop dashboard",
+  url: "https://www.storvv.com",
+  host: "storvv.com",
+  story: [
+    {
+      title: "The problem",
+      text: "Shops often track stock, part payments and debts across notebooks and spreadsheets, so it's hard to know what sold, what's left and who still owes.",
+    },
+    {
+      title: "What I built",
+      text: "A multi-tenant SaaS app in Vue 3, Nuxt and TypeScript: items tracked by IMEI or serial, stock shared across branches, staff roles, and sales that save offline and sync later.",
+    },
+    {
+      title: "Where it is now",
+      text: "Live, with free sign-up and a public demo. It ships continuously on Vercel with edge routing, custom domains and automated logging.",
+    },
+  ],
+};
+
 const projects = [
   {
-    name: "Storvv",
-    tag: "Cloud inventory platform on Vercel",
-    icon: "ph:shield-check",
-    description:
-      "Founded and built a multi-tenant SaaS app for real-time inventory using Vue 3, Nuxt and TypeScript. Continuous deployment on Vercel with edge routing, custom domains and automated logging.",
-    url: "https://www.storvv.com",
-    host: "storvv.com",
-  },
-  {
     name: "SmartPhoneHub",
+    image: "/projects/smartphonehub.webp",
     tag: "Retail ecommerce",
     icon: "ph:storefront",
     description:
@@ -1287,6 +1316,7 @@ const projects = [
   },
   {
     name: "Secret Santa Generator",
+    image: "/projects/secret-santa.webp",
     tag: "Interactive tool",
     icon: "ph:gift",
     description:
@@ -1296,6 +1326,7 @@ const projects = [
   },
   {
     name: "Password Entropy Calculator",
+    image: "/projects/password-entropy.webp",
     tag: "Security utility",
     icon: "ph:shield-chevron",
     description:
@@ -1305,6 +1336,7 @@ const projects = [
   },
   {
     name: "KUO Company Website",
+    image: "/projects/kuo.webp",
     tag: "Corporate site",
     icon: "ph:building-office",
     description:
@@ -1314,6 +1346,7 @@ const projects = [
   },
   {
     name: "Visioni and Strauss",
+    image: "/projects/visioni-strauss.webp",
     tag: "Corporate site",
     icon: "ph:building-office",
     description:
@@ -1323,6 +1356,7 @@ const projects = [
   },
   {
     name: "T30 Energies",
+    image: "/projects/t30.webp",
     tag: "Energy company site",
     icon: "ph:lightning",
     description:
@@ -1331,6 +1365,8 @@ const projects = [
     host: "t30energies.com",
   },
 ];
+
+const folderImages = ["/projects/kuo.webp", "/projects/smartphonehub.webp", storvv.image];
 
 const exportCvToWord = async () => {
   if (import.meta.server) return;
@@ -1346,12 +1382,6 @@ const exportCvToWord = async () => {
 };
 
 onMounted(() => {
-  const legacyDarkMode = localStorage.getItem("darkMode");
-  if (legacyDarkMode !== null) {
-    colorMode.preference = legacyDarkMode === "true" ? "dark" : "light";
-    localStorage.removeItem("darkMode");
-  }
-
   window.addEventListener("scroll", handleScroll);
   window.addEventListener("resize", handleLayoutResize);
   window.addEventListener("keydown", onGlobalKeydown);
@@ -1392,7 +1422,7 @@ onBeforeUnmount(() => {
 }
 
 .dark .atmosphere-mesh {
-  background: radial-gradient(circle, rgba(45, 212, 191, 0.12), transparent 68%);
+  background: radial-gradient(circle, rgba(56, 148, 226, 0.12), transparent 68%);
 }
 
 .dark .atmosphere-mesh-secondary {
@@ -1416,12 +1446,154 @@ onBeforeUnmount(() => {
   color: rgba(45, 212, 191, 0.85);
 }
 
+.hero-title {
+  --size: clamp(4.3rem, min(20.5vw, 19svh), 10.5rem);
+  font-size: var(--size);
+  letter-spacing: -0.045em;
+}
+
+.hero-line {
+  display: block;
+  width: fit-content;
+  padding: 0 0.1em 0.14em 0;
+  margin-bottom: -0.14em;
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: transparent;
+  background: linear-gradient(90deg, #4b515d, #7d8491);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.hero-line-1 {
+  font-size: 0.24em;
+}
+
+.hero-line-2 {
+  font-size: 0.36em;
+}
+
+.hero-word {
+  display: block;
+  margin-left: -0.045em;
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+
+/* The padding keeps the gradient behind glyph edges that the tight tracking would cut off */
+.hero-metal {
+  display: inline-block;
+  padding-right: 0.06em;
+  margin-right: -0.06em;
+  color: transparent;
+  background: linear-gradient(175deg, #6b727f 12%, #2a2e37 50%, #0d0f13 88%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.dark .hero-line {
+  background-image: linear-gradient(90deg, #a3a7af, #6f747e);
+}
+
+.dark .hero-metal {
+  background-image: linear-gradient(175deg, #7c818b 12%, #d9dce1 55%, #fff 88%);
+}
+
+.hero-o {
+  position: relative;
+  display: inline-block;
+}
+
+.hero-medal {
+  position: absolute;
+  left: 50%;
+  top: 59%;
+  display: grid;
+  width: 0.4em;
+  height: 0.4em;
+  place-items: center;
+  translate: -50% -50%;
+  border-radius: 50%;
+  color: #7a4300;
+  background: radial-gradient(circle at 32% 26%, #fff3b0, #fbbf24 42%, #c26a05);
+  box-shadow:
+    inset 0 0 0 0.022em #fcd34d,
+    inset 0 0 0 0.036em rgba(146, 64, 14, 0.45),
+    0 0.03em 0.08em rgba(0, 0, 0, 0.4);
+}
+
+.hero-medal svg {
+  width: 0.21em;
+  height: 0.21em;
+}
+
+/* Light rising from the bottom edge. The height is capped so tall sections keep the same horizon. */
+.glow-panel {
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 2.5rem;
+  background: #06080c;
+}
+
+.glow-panel::before,
+.glow-panel::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -1;
+  height: min(100%, 56rem);
+}
+
+.glow-panel::before {
+  background:
+    radial-gradient(46% 20% at 50% 102%, rgba(236, 248, 255, 0.95), rgba(140, 205, 255, 0.7) 38%, transparent),
+    radial-gradient(80% 42% at 50% 104%, rgba(56, 148, 226, 0.85), rgba(30, 104, 176, 0.45) 52%, transparent),
+    radial-gradient(130% 82% at 50% 108%, rgba(22, 84, 146, 0.75), rgba(12, 48, 88, 0.4) 55%, transparent);
+  animation: glow-breathe 9s ease-in-out infinite;
+}
+
+/* Grain keeps the wide gradient from showing bands */
+.glow-panel::after {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px;
+  mix-blend-mode: overlay;
+  opacity: 0.4;
+}
+
+@media (max-width: 639px) {
+  .glow-panel {
+    border-radius: 1.75rem;
+  }
+
+  .glow-panel::before,
+  .glow-panel::after {
+    height: min(100%, 34rem);
+  }
+
+  .glow-panel::before {
+    background:
+      radial-gradient(75% 17% at 50% 102%, rgba(236, 248, 255, 0.95), rgba(140, 205, 255, 0.7) 38%, transparent),
+      radial-gradient(130% 42% at 50% 104%, rgba(56, 148, 226, 0.8), rgba(30, 104, 176, 0.4) 52%, transparent),
+      radial-gradient(200% 85% at 50% 108%, rgba(22, 84, 146, 0.7), rgba(12, 48, 88, 0.35) 55%, transparent);
+  }
+}
+
+@keyframes glow-breathe {
+  50% {
+    opacity: 0.82;
+  }
+}
+
 .hero-copy {
-  animation: rise 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: rise 1s cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
 
 .hero-panel {
-  animation: rise 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+  animation: rise 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.12s backwards;
 }
 
 .nav-link,
@@ -1457,7 +1629,7 @@ onBeforeUnmount(() => {
 .dark .hero-glow {
   background: radial-gradient(
     520px circle at var(--gx, 30%) var(--gy, 40%),
-    rgba(45, 212, 191, 0.09),
+    rgba(96, 178, 245, 0.12),
     transparent 65%
   );
 }
@@ -1492,6 +1664,168 @@ onBeforeUnmount(() => {
   }
 }
 
+.scroll-bar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  height: 2px;
+  background: linear-gradient(90deg, #1e68b0, #8ccdff 70%, #fff);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+/* Scroll effects. useScrollFx sets --p, --g and --v; the fallbacks are the finished state. */
+.word {
+  opacity: clamp(0.14, var(--p, 1) * (var(--n) + 4) - var(--i), 1);
+}
+
+/* The 3D swing reaches past the page edge. clip, unlike hidden, keeps sticky working. */
+.portfolio {
+  overflow-x: clip;
+}
+
+.swing-stage {
+  perspective: 1500px;
+}
+
+.swing {
+  transform: rotateX(calc((1 - var(--p, 1)) * 42deg)) scale(calc(0.8 + var(--p, 1) * 0.2));
+  transform-origin: 50% 0;
+}
+
+.panel-open {
+  clip-path: inset(0 calc((1 - var(--p, 1)) * max(1rem, (100vw - 72rem) / 2 + 1rem)) round 2.5rem);
+}
+
+.panel-open::before {
+  scale: 1 calc(0.25 + var(--g, 1) * 0.75);
+  transform-origin: 50% 100%;
+}
+
+.rail-title,
+.rail-line {
+  display: none;
+}
+
+@media (min-width: 1024px) and (min-height: 760px) and (prefers-reduced-motion: no-preference) {
+  .hero-track {
+    height: 210svh;
+  }
+
+  .hero-track .hero {
+    position: sticky;
+    top: 0;
+  }
+
+  .hero-track .hero::before {
+    scale: 1 calc(1 + var(--p, 0) * 0.45);
+    transform-origin: 50% 100%;
+  }
+
+  .hero-track .hero-line-1 {
+    translate: calc(var(--p, 0) * -70vw) 0;
+    opacity: calc(1 - var(--p, 0) * 4);
+  }
+
+  .hero-track .hero-line-2 {
+    translate: calc(var(--p, 0) * 80vw) 0;
+    opacity: calc(1 - var(--p, 0) * 4);
+  }
+
+  .hero-track .hero-word {
+    translate: 0 calc(var(--p, 0) * -46svh);
+    scale: calc(1 + var(--p, 0) * 0.5);
+    opacity: calc(1.5 - var(--p, 0) * 2.2);
+  }
+
+  .hero-track .hero-copy {
+    translate: calc(var(--p, 0) * -40vw) 0;
+    opacity: calc(1 - var(--p, 0) * 2.6);
+  }
+
+  .hero-track .hero-panel {
+    translate: calc(var(--p, 0) * 40vw) 0;
+    opacity: calc(1 - var(--p, 0) * 2.6);
+  }
+
+  .hero-track .hero-bugs {
+    opacity: calc(1 - var(--p, 0) * 5);
+  }
+
+  .rail-track {
+    --card: 27rem;
+    --gap: 1.75rem;
+    --edge: max(2rem, calc((100vw - 72rem) / 2 + 2rem));
+    --travel: max(0px, calc(var(--cards) * var(--card) + (var(--cards) - 1) * var(--gap) + 2 * var(--edge) - 100vw));
+    height: calc(100svh + var(--travel));
+  }
+
+  .rail-stage {
+    position: sticky;
+    top: 0;
+    display: flex;
+    height: 100svh;
+    max-width: none;
+    flex-direction: column;
+    justify-content: center;
+    overflow: clip;
+    padding-top: 9rem;
+  }
+
+  .rail-title {
+    display: block;
+    position: absolute;
+    top: 5.5rem;
+    left: 0;
+    font-size: min(11vw, 20svh);
+    font-weight: 800;
+    line-height: 1;
+    white-space: nowrap;
+    color: transparent;
+    background: linear-gradient(180deg, rgba(140, 205, 255, 0.5), rgba(30, 104, 176, 0.08) 85%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    translate: calc(50vw - var(--p, 0) * 48vw) 0;
+  }
+
+  .rail-stage .project-rail {
+    display: flex;
+    width: max-content;
+    gap: var(--gap);
+    overflow: visible;
+    padding: 0 var(--edge);
+    transform: translate3d(calc(var(--p, 0) * var(--travel) * -1), 0, 0) skewX(calc(var(--v, 0) * -7deg));
+  }
+
+  .rail-stage .project-rail > * {
+    width: var(--card);
+    background: rgba(13, 17, 24, 0.86);
+  }
+
+  /* The sideways motion is the entrance here, so skip the fade */
+  .rail-stage .project-rail > [data-reveal] {
+    opacity: 1;
+    translate: none;
+  }
+
+  .rail-line {
+    display: block;
+    position: relative;
+    width: min(72rem - 4rem, 100vw - 4rem);
+    height: 2px;
+    margin: 2.5rem auto 0;
+    background: linear-gradient(90deg, #8ccdff, #8ccdff) 0 0 / calc(var(--p, 0) * 100%) 100% no-repeat rgba(255, 255, 255, 0.1);
+  }
+}
+
+.project-rail {
+  scrollbar-width: none;
+}
+
+.project-rail::-webkit-scrollbar {
+  display: none;
+}
+
 .arcade-icon {
   transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
@@ -1500,15 +1834,27 @@ onBeforeUnmount(() => {
   transform: translateY(-4px) rotate(-8deg) scale(1.08);
 }
 
-.skill-dot {
-  transform: scale(0.4);
-  opacity: 0.4;
-  transition: transform 0.3s ease, opacity 0.3s ease;
+.job summary {
+  list-style: none;
 }
 
-.skill-row:hover .skill-dot {
-  transform: scale(1.4);
-  opacity: 1;
+.job summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Browsers without ::details-content simply open the row without the animation */
+.job {
+  interpolate-size: allow-keywords;
+}
+
+.job::details-content {
+  height: 0;
+  overflow: clip;
+  transition: height 0.35s cubic-bezier(0.16, 1, 0.3, 1), content-visibility 0.35s allow-discrete;
+}
+
+.job[open]::details-content {
+  height: auto;
 }
 
 .tilt-card {

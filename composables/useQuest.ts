@@ -25,7 +25,6 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: "full-tour", title: "Full tour", description: "Visited every section", xp: 40, icon: "ph:map-trifold-fill" },
   { id: "first-bug", title: "First fix", description: "Squashed your first bug", xp: 10, icon: "ph:bug-fill" },
   { id: "all-bugs", title: "Incident resolved", description: "Squashed every bug in production", xp: 50, icon: "ph:shield-check-fill" },
-  { id: "theme", title: "Lights out", description: "Switched the theme", xp: 10, icon: "ph:moon-stars-fill" },
   { id: "terminal", title: "Power user", description: "Opened the terminal", xp: 15, icon: "ph:terminal-window-fill" },
   { id: "project", title: "Window shopper", description: "Opened a live project", xp: 20, icon: "ph:arrow-square-out-fill" },
   { id: "cv", title: "Paper trail", description: "Downloaded the CV", xp: 30, icon: "ph:file-arrow-down-fill" },
@@ -52,7 +51,10 @@ const SCORES_KEY = "franklin-arcade-v1";
 const byId = Object.fromEntries(ACHIEVEMENTS.map((a) => [a.id, a]));
 const MAX_XP = ACHIEVEMENTS.reduce((sum, a) => sum + a.xp, 0);
 
+const TOAST_MS = 2600;
+
 let toastSeq = 0;
+let toastTimer: ReturnType<typeof setTimeout> | undefined;
 
 export function useQuest() {
   const unlocked = useState<string[]>("quest-unlocked", () => []);
@@ -103,14 +105,22 @@ export function useQuest() {
     return true;
   };
 
+  // `toasts` is a queue: only the first is on screen, and its timer starts when it appears.
+  const startToastTimer = () => {
+    clearTimeout(toastTimer);
+    const current = toasts.value[0];
+    if (current) toastTimer = setTimeout(() => dismissToast(current.id), TOAST_MS);
+  };
+
   const dismissToast = (id: number) => {
+    const wasShowing = toasts.value[0]?.id === id;
     toasts.value = toasts.value.filter((t) => t.id !== id);
+    if (wasShowing) startToastTimer();
   };
 
   const pushToast = (toast: Omit<QuestToast, "id">) => {
-    const id = ++toastSeq;
-    toasts.value = [...toasts.value, { ...toast, id }];
-    setTimeout(() => dismissToast(id), 4200);
+    toasts.value = [...toasts.value, { ...toast, id: ++toastSeq }];
+    if (toasts.value.length === 1) startToastTimer();
   };
 
   const celebrate = () => {
@@ -126,16 +136,20 @@ export function useQuest() {
     const levelBefore = levelIndex.value;
     unlocked.value = [...unlocked.value, id];
     persist();
-    pushToast({ kind: "achievement", title: achievement.title, xp: achievement.xp, icon: achievement.icon });
 
-    if (levelIndex.value > levelBefore) {
-      pushToast({
-        kind: "level",
-        title: `Level ${levelIndex.value + 1} · ${level.value.title}`,
-        xp: 0,
-        icon: "ph:crown-simple-fill",
-      });
-      celebrate();
+    // Sections unlock just by scrolling, so they add XP to the badge without a pop-up.
+    if (!SECTION_ACHIEVEMENTS.includes(id)) {
+      if (levelIndex.value > levelBefore) {
+        pushToast({
+          kind: "level",
+          title: `Level ${levelIndex.value + 1} · ${level.value.title}`,
+          xp: achievement.xp,
+          icon: "ph:crown-simple-fill",
+        });
+        celebrate();
+      } else {
+        pushToast({ kind: "achievement", title: achievement.title, xp: achievement.xp, icon: achievement.icon });
+      }
     }
 
     if (SECTION_ACHIEVEMENTS.includes(id) && SECTION_ACHIEVEMENTS.every(has)) {
